@@ -227,27 +227,6 @@ a { color: inherit; }
   100% { transform: rotate(180deg) scale(1); }
 }
 
-.hero {
-  padding: 42px 0 44px;
-  text-align: center;
-}
-
-.hero h1 {
-  max-width: 850px;
-  margin: 0 auto;
-  font-family: var(--serif);
-  font-size: clamp(56px, 7.15vw, 78px);
-  font-weight: 400;
-  letter-spacing: -.035em;
-  line-height: .98;
-}
-
-.hero p {
-  margin: 42px 0 35px;
-  font-size: clamp(19px, 2.1vw, 24px);
-  line-height: 1.35;
-}
-
 .primary-action {
   display: inline-flex;
   min-width: 216px;
@@ -268,231 +247,6 @@ a { color: inherit; }
   background: var(--surface);
   color: var(--ink);
 }
-
-.season-picker {
-  position: absolute;
-  z-index: 3;
-  top: 16px;
-  right: 16px;
-  width: min(370px, calc(100% - 32px));
-  color: #fff;
-  color-scheme: dark;
-}
-
-.season-picker fieldset {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 1px solid rgb(255 255 255 / 28%);
-  border-radius: 4px;
-  background: rgb(0 0 0 / 72%);
-  overflow: hidden;
-}
-
-.season-picker label {
-  display: flex;
-  min-height: 38px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  border-right: 1px solid rgb(255 255 255 / 20%);
-  cursor: pointer;
-  font-size: 12px;
-  letter-spacing: .035em;
-  text-transform: uppercase;
-}
-
-.season-picker label:last-child { border-right: 0; }
-
-.season-picker input {
-  width: 14px;
-  height: 14px;
-  margin: 0;
-  accent-color: #fff;
-}
-
-.season-picker label:has(input:checked) { font-weight: 650; }
-
-.season-picker label:has(input:focus-visible) {
-  outline: 2px solid #fff;
-  outline-offset: -3px;
-}
-
-.day-phase-picker {
-  position: absolute;
-  z-index: 3;
-  bottom: 16px;
-  left: 16px;
-  display: flex;
-  align-items: stretch;
-  border: 1px solid rgb(255 255 255 / 28%);
-  border-radius: 4px;
-  background: rgb(0 0 0 / 72%);
-  color: #fff;
-  overflow: hidden;
-}
-
-.day-phase-picker span,
-.day-phase-picker button {
-  min-height: 34px;
-  padding: 0 10px;
-  border: 0;
-  border-right: 1px solid rgb(255 255 255 / 20%);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 10px;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-}
-
-.day-phase-picker span {
-  display: flex;
-  align-items: center;
-  color: rgb(255 255 255 / 62%);
-}
-
-.day-phase-picker button { cursor: pointer; }
-.day-phase-picker button:last-child { border-right: 0; }
-
-.day-phase-picker button[aria-pressed="true"] {
-  background: rgb(255 255 255 / 18%);
-  font-weight: 700;
-}
-
-.day-phase-picker button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -3px;
-}
-
-.scene-wrap {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  margin-bottom: 69px;
-}
-
-.season-panel { display: none; }
-
-.season-experience:not(.is-enhanced):has(input[name="season"]:checked) .season-panel { display: none; }
-.season-experience:not(.is-enhanced):has(#season-winter:checked) .season-panel-winter,
-.season-experience:not(.is-enhanced):has(#season-spring:checked) .season-panel-spring,
-.season-experience:not(.is-enhanced):has(#season-summer:checked) .season-panel-summer,
-.season-experience:not(.is-enhanced):has(#season-autumn:checked) .season-panel-autumn { display: block; }
-
-.season-experience.is-enhanced .season-panel {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  display: block;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .9s cubic-bezier(.4, 0, .2, 1);
-}
-
-.season-experience.is-enhanced .season-panel.is-active {
-  z-index: 1;
-  opacity: 1;
-  visibility: visible;
-}
-
-.season-experience.is-enhanced .season-panel.is-transitioning-in {
-  z-index: 2;
-  visibility: visible;
-  will-change: opacity;
-}
-
-.season-experience.is-enhanced .season-panel.is-transitioning-in.is-visible { opacity: 1; }
-
-.scene-loader {
-  position: absolute;
-  z-index: 4;
-  top: 50%;
-  left: 50%;
-  display: flex;
-  min-height: 38px;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 13px;
-  border: 1px solid rgb(255 255 255 / 25%);
-  border-radius: 999px;
-  background: rgb(0 0 0 / 72%);
-  color: #fff;
-  font-size: 11px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  transform: translate(-50%, -50%);
-}
-
-.scene-loader[hidden] { display: none; }
-
-.scene-loader-spinner {
-  width: 15px;
-  height: 15px;
-  border: 2px solid rgb(255 255 255 / 32%);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: scene-loader-spin .75s linear infinite;
-}
-
-.season-scene {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  isolation: isolate;
-  contain: layout paint;
-  background: #b7e4f5;
-}
-
-.scene-art-stack,
-.scene-art,
-.scene-art img,
-.scene-signature {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.scene-art img { object-fit: cover; }
-
-.scene-art-stack { --signature-ink: #fff; }
-
-.scene-signature {
-  z-index: 1;
-  pointer-events: none;
-  overflow: visible;
-}
-
-.scene-signature path {
-  fill: var(--signature-ink);
-}
-
-/* Snow at the shared signature anchor needs a dark ink; every other scene uses white. */
-.scene-art-stack[data-season="winter"]:not([data-phase]),
-.scene-art-stack[data-season="winter"][data-phase="day"] { --signature-ink: #1c3d59; }
-
-.scene-art-layer {
-  opacity: 0;
-  transition: opacity 1.8s cubic-bezier(.4, 0, .2, 1);
-}
-
-.scene-art-stack.is-transitioning .scene-art-layer { will-change: opacity; }
-.scene-art-layer.is-visible { opacity: 1; }
-
-.scene-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.winter-scene .scene-canvas { mix-blend-mode: screen; }
 
 .content-grid {
   display: grid;
@@ -694,9 +448,6 @@ a { color: inherit; }
   line-height: 1.22;
 }
 
-
-@keyframes scene-loader-spin { to { transform: rotate(360deg); } }
-
 @media (min-width: 721px) and (max-width: 900px) {
   .wordmark {
     line-height: 1.12;
@@ -726,20 +477,6 @@ a { color: inherit; }
   }
 
   .header-actions { gap: 14px; }
-
-  .hero { padding: 48px 0 38px; }
-  .hero h1 { font-size: clamp(43px, 13.5vw, 62px); }
-  .hero p { margin: 28px 0 30px; }
-
-  .season-picker {
-    top: 12px;
-    right: 12px;
-    width: min(350px, calc(100% - 24px));
-  }
-
-  .season-picker label { min-height: 36px; gap: 5px; font-size: 11px; }
-  .season-picker input { width: 13px; height: 13px; }
-  .scene-wrap { margin-bottom: 46px; }
 
   .content-grid { grid-template-columns: 1fr; gap: 42px; }
   .link-list a { font-size: 19px; }
@@ -791,21 +528,6 @@ a { color: inherit; }
 }
 
 @media (max-width: 460px) {
-  .wide-only { display: none; }
-  .season-picker {
-    top: 8px;
-    right: 8px;
-    width: calc(100% - 16px);
-  }
-  .season-picker label { min-height: 34px; gap: 4px; font-size: 10px; }
-  .season-picker input { width: 12px; height: 12px; }
-  .day-phase-picker {
-    bottom: 8px;
-    left: 8px;
-    max-width: calc(100% - 16px);
-  }
-  .day-phase-picker span,
-  .day-phase-picker button { min-height: 30px; padding: 0 6px; font-size: 8px; }
   .skills { grid-template-columns: 1fr 1fr; }
   .skills span { min-height: 58px; }
   .skills span + span::before { height: 30px; }
@@ -825,7 +547,4 @@ a { color: inherit; }
   ::view-transition-old(root),
   ::view-transition-new(root),
   .theme-toggle.is-switching .theme-icon { animation: none !important; }
-  .scene-art-layer { transition: none; }
-  .scene-loader-spinner { animation: none !important; }
-  .season-experience.is-enhanced .season-panel { transition: none; }
 }

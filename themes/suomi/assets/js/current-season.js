@@ -4,6 +4,9 @@ const SEASON_PREFERENCE_TTL = 24 * 60 * 60 * 1000;
 const seasonNames = ["winter", "spring", "summer", "autumn"];
 const phaseNames = ["dawn", "day", "dusk", "night"];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const picker = document.querySelector(".scene-picker");
+const sceneLabel = picker.querySelector("[data-scene-label]");
+const motionButton = document.querySelector(".scene-motion");
 const phasePicker = document.querySelector("[data-day-phase-picker]");
 const sceneWrap = document.querySelector(".scene-wrap");
 const sceneExperience = document.querySelector("[data-season-experience]");
@@ -14,6 +17,7 @@ const animatedScenes = [...document.querySelectorAll("canvas[data-motion]")].map
   scene: canvas.closest(".season-scene"),
 }));
 const seasonInputs = [...document.querySelectorAll('input[name="season"]')];
+let motionPaused = reducedMotion.matches;
 let manualPhase = null;
 let sceneInView = false;
 let seasonBusy = false;
@@ -146,7 +150,14 @@ async function imageIsReady(image) {
 
 async function showPhase(stack, phase, animate = true) {
   if (!phaseNames.includes(phase)) return false;
-  if (stack.dataset.phase === phase) return true;
+  if (stack.dataset.phase === phase) {
+    // Re-selecting the visible light cancels a pending image decode.
+    if (stack.dataset.pendingPhase) {
+      stack.dataset.transitionToken = String(Number(stack.dataset.transitionToken) + 1);
+      delete stack.dataset.pendingPhase;
+    }
+    return true;
+  }
 
   const scene = stack.closest(".season-scene");
   const layers = [...stack.querySelectorAll(".scene-art-layer")];
@@ -157,11 +168,13 @@ async function showPhase(stack, phase, animate = true) {
   const token = String(Number(stack.dataset.transitionToken || 0) + 1);
   stack.dataset.transitionToken = token;
 
+  stack.dataset.pendingPhase = phase;
   const image = setLayerSource(target, stack, phase);
   target.dataset.phase = phase;
 
   const loaded = await imageIsReady(image);
   if (stack.dataset.transitionToken !== token) return false;
+  delete stack.dataset.pendingPhase;
   if (!loaded) {
     clearLayer(target);
     return false;
@@ -201,19 +214,33 @@ function stackForSeason(season) {
 
 function activeStack() {
   const selected = document.querySelector('input[name="season"]:checked');
-  return stackForSeason(selected.id.replace("season-", ""));
+  return stackForSeason(selected.value);
 }
 
-function refreshTime(animate = true) {
-  const phase = manualPhase || currentDayPhase();
+function updateSceneLabel(season, phase) {
+  document.documentElement.dataset.season = season;
   document.documentElement.dataset.dayPhase = phase;
-  return showPhase(activeStack(), phase, animate && sceneInView && !document.hidden);
+  sceneLabel.textContent = [season, phase].map(value => value[0].toUpperCase() + value.slice(1)).join(" · ");
+}
+
+async function refreshTime(animate = true) {
+  const phase = manualPhase || currentDayPhase();
+  const stack = activeStack();
+  if (!stack.dataset.phase) updateSceneLabel(stack.dataset.season, phase);
+  const loaded = await showPhase(stack, phase, animate && sceneInView && !document.hidden);
+  if (stack !== activeStack() || stack.dataset.pendingPhase) return;
+  if (loaded) {
+    updateSceneLabel(stack.dataset.season, phase);
+  } else if (stack.dataset.phase && manualPhase === phase) {
+    manualPhase = stack.dataset.phase;
+    updatePhasePicker(manualPhase);
+  }
 }
 
 function setSceneBusy(busy) {
   seasonBusy = busy;
-  sceneWrap?.toggleAttribute("aria-busy", busy);
-  seasonInputs.forEach(input => { input.disabled = busy; });
+  sceneWrap.setAttribute("aria-busy", String(busy));
+  seasonInputs.forEach(input => { input.disabled = busy && !input.checked; });
   phasePicker?.querySelectorAll("button").forEach(button => { button.disabled = busy; });
 }
 
@@ -243,7 +270,7 @@ function transitionToPanel(currentPanel, targetPanel) {
 }
 
 async function selectSeason(input) {
-  const season = input.id.replace("season-", "");
+  const season = input.value;
   const targetPanel = document.querySelector(`.season-panel-${season}`);
   const currentPanel = document.querySelector(".season-panel.is-active");
   if (targetPanel === currentPanel) return;
@@ -251,11 +278,10 @@ async function selectSeason(input) {
   const phase = manualPhase || currentDayPhase();
   const targetStack = stackForSeason(season);
   const needsLoad = targetStack.dataset.phase !== phase;
-  const currentSeason = currentPanel.className.match(/season-panel-(winter|spring|summer|autumn)/)?.[1];
+  const currentSeason = document.documentElement.dataset.season;
 
   setSceneBusy(true);
   if (needsLoad) queueLoader();
-  document.documentElement.dataset.dayPhase = phase;
 
   const loaded = await showPhase(targetStack, phase, false);
   hideLoader();
@@ -266,7 +292,7 @@ async function selectSeason(input) {
     return;
   }
 
-  document.documentElement.dataset.season = season;
+  updateSceneLabel(season, phase);
   await transitionToPanel(currentPanel, targetPanel);
   currentPanel.classList.remove("is-active");
   targetPanel.classList.add("is-active");
@@ -277,7 +303,7 @@ async function selectSeason(input) {
 }
 
 function updateMotionState() {
-  const paused = reducedMotion.matches || document.hidden || !sceneInView;
+  const paused = motionPaused || document.hidden || !sceneInView;
 
   // Delay each module until its painting is decoded and visible. Leave
   // the painting in place when the browser can't load or render the effect.
@@ -298,6 +324,36 @@ function updatePhasePicker(selected) {
     button.setAttribute("aria-pressed", String(button.dataset.phase === selected));
   });
 }
+
+function setMotionPaused(paused) {
+  motionPaused = paused;
+  motionButton.classList.toggle("paused", paused);
+  motionButton.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
+  updateMotionState();
+}
+
+motionButton.hidden = false;
+setMotionPaused(reducedMotion.matches);
+motionButton.addEventListener("click", () => setMotionPaused(!motionPaused));
+
+function closePicker() {
+  picker.open = false;
+  picker.querySelector("summary").focus({ preventScroll: true });
+}
+
+// On a phone the menu sits over the painting. Reveal it after a tap,
+// but keep keyboard focus inside the controls while arrowing through seasons.
+picker.addEventListener("click", event => {
+  if (event.detail && event.target.closest("label, button") && matchMedia("(max-width: 760px)").matches) {
+    closePicker();
+  }
+});
+document.addEventListener("click", event => {
+  if (picker.open && !picker.contains(event.target)) picker.open = false;
+});
+picker.addEventListener("keydown", event => {
+  if (event.key === "Escape" && picker.open) closePicker();
+});
 
 const nowParts = clockParts();
 const automaticSeason = currentSeason(nowParts);
@@ -338,7 +394,7 @@ setInterval(() => {
   if (!document.hidden && !seasonBusy) refreshTime();
 }, 60000);
 
-reducedMotion.addEventListener?.("change", updateMotionState);
+reducedMotion.addEventListener?.("change", () => setMotionPaused(reducedMotion.matches));
 document.addEventListener("visibilitychange", () => {
   updateMotionState();
   if (!document.hidden && !seasonBusy) refreshTime(sceneInView);

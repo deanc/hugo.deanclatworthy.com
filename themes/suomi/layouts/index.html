@@ -6,42 +6,69 @@
   {{ partial "site-header.html" . }}
 
   <main id="content">
-    <section class="hero page-width" aria-labelledby="hero-title">
-      <!-- Previous heading: Clear thinking.<br>Dependable systems. -->
-      <h1 id="hero-title">Thoughtful software.<br>Built for the long term.</h1>
-      <p>I design and build maintainable web services<br class="wide-only"> across cloud, back-end and front-end.</p>
-      <a class="primary-action" href="{{ "contact.html" | relURL }}" data-contact-cta>Get in touch</a>
-    </section>
+    <section class="season-experience" data-season-experience aria-labelledby="hero-title">
+      <div class="scene-wrap">
+        {{- $seasons := slice "winter" "spring" "summer" "autumn" }}
+        {{- range $seasons }}
+        <div class="season-panel season-panel-{{ . }}{{ if eq $currentSeason . }} is-active{{ end }}">
+          {{ partial (printf "%s-scene.html" .) $ }}
+        </div>
+        {{- end }}
+      </div>
 
-    <section class="season-experience page-width" data-season-experience aria-label="Interactive Finnish landscape through the seasons">
-      <div class="scene-wrap motion-paused">
-        <div class="season-panel season-panel-winter{{ if eq $currentSeason "winter" }} is-active{{ end }}">{{ partial "winter-scene.html" . }}</div>
-        <div class="season-panel season-panel-spring{{ if eq $currentSeason "spring" }} is-active{{ end }}">{{ partial "spring-scene.html" . }}</div>
-        <div class="season-panel season-panel-summer{{ if eq $currentSeason "summer" }} is-active{{ end }}">{{ partial "summer-scene.html" . }}</div>
-        <div class="season-panel season-panel-autumn{{ if eq $currentSeason "autumn" }} is-active{{ end }}">{{ partial "autumn-scene.html" . }}</div>
+      <div class="hero-intro page-width">
+        <div class="hero-location">
+          <svg viewBox="0 0 42 28" width="42" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 22h40M6 22v-4H2l4-6H4l4-7 4 7h-2l4 6h-4v4M18 22v-3h-3l3-5h-1l3-5 3 5h-1l3 5h-3v3M27 18h11m-14-3h8M9 26h12m4 0h6"/>
+            <circle class="daylight" cx="33" cy="7" r="5"/>
+            <path class="moonlight" d="M32 2a5 5 0 1 0 6 6 6 6 0 0 1-6-6Z"/>
+          </svg>
+          Finland
+        </div>
+        <h1 id="hero-title">Thoughtful software.<br><i>Built for the long term.</i></h1>
+        <p>I design and build maintainable web services<br class="wide-only"> across cloud, back-end and front-end.</p>
+        <a class="primary-action" href="{{ "contact.html" | relURL }}" data-contact-cta>Get in touch
+          <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h19m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
 
+      <div class="scene-controls">
+        <details class="scene-picker">
+          <summary>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M1 4h3m4 0h7M1 12h7m4 0h3"/><circle cx="6" cy="4" r="2"/><circle cx="10" cy="12" r="2"/>
+            </svg>
+            <span class="visually-hidden">Change scene</span>
+            <span data-scene-label>Seasons</span>
+            <svg class="scene-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 6 5-5 5 5"/></svg>
+          </summary>
+          <div class="scene-options">
+            <fieldset class="season-picker">
+              <legend>Season</legend>
+              {{- range $seasons }}
+              <label>
+                <input class="visually-hidden" id="season-{{ . }}" type="radio" name="season" value="{{ . }}"{{ if eq $currentSeason . }} checked{{ end }}>
+                {{ title . }}
+              </label>
+              {{- end }}
+            </fieldset>
+            <fieldset class="day-phase-picker" data-day-phase-picker>
+              <legend>Light</legend>
+              {{- range slice "auto" "dawn" "day" "dusk" "night" }}
+              <button type="button" data-phase="{{ . }}" aria-pressed="{{ eq . "auto" }}">{{ title . }}</button>
+              {{- end }}
+            </fieldset>
+          </div>
+        </details>
+        <button class="scene-motion" type="button" aria-label="Pause animation" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 2h2.5v12H4zm5.5 0H12v12H9.5z"/>
+            <path d="M4 2l10 6-10 6z"/>
+          </svg>
+        </button>
         <div class="scene-loader" data-scene-loader role="status" aria-live="polite" hidden>
           <span class="scene-loader-spinner" aria-hidden="true"></span>
-          <span>Loading scene</span>
-        </div>
-
-        <div class="season-picker">
-          <fieldset>
-            <legend class="visually-hidden">Choose a season</legend>
-            <label for="season-winter"><input id="season-winter" type="radio" name="season"{{ if eq $currentSeason "winter" }} checked{{ end }}> Winter</label>
-            <label for="season-spring"><input id="season-spring" type="radio" name="season"{{ if eq $currentSeason "spring" }} checked{{ end }}> Spring</label>
-            <label for="season-summer"><input id="season-summer" type="radio" name="season"{{ if eq $currentSeason "summer" }} checked{{ end }}> Summer</label>
-            <label for="season-autumn"><input id="season-autumn" type="radio" name="season"{{ if eq $currentSeason "autumn" }} checked{{ end }}> Autumn</label>
-          </fieldset>
-        </div>
-
-        <div class="day-phase-picker" data-day-phase-picker aria-label="Choose time of day">
-          <span>Light</span>
-          <button type="button" data-phase="auto" aria-pressed="true">Auto</button>
-          <button type="button" data-phase="dawn" aria-pressed="false">Dawn</button>
-          <button type="button" data-phase="day" aria-pressed="false">Day</button>
-          <button type="button" data-phase="dusk" aria-pressed="false">Dusk</button>
-          <button type="button" data-phase="night" aria-pressed="false">Night</button>
+          <span class="visually-hidden">Loading scene</span>
         </div>
       </div>
     </section>
