@@ -1,10 +1,10 @@
 {{- $dateKey := int (now.Format "102") -}}
 {{- $season := "winter" -}}
-{{- if and (ge $dateKey 320) (lt $dateKey 621) -}}
+{{- if and (ge $dateKey 301) (lt $dateKey 601) -}}
   {{- $season = "spring" -}}
-{{- else if and (ge $dateKey 621) (lt $dateKey 922) -}}
+{{- else if and (ge $dateKey 601) (lt $dateKey 901) -}}
   {{- $season = "summer" -}}
-{{- else if and (ge $dateKey 922) (lt $dateKey 1221) -}}
+{{- else if and (ge $dateKey 901) (lt $dateKey 1201) -}}
   {{- $season = "autumn" -}}
 {{- end -}}
 {{- return $season -}}

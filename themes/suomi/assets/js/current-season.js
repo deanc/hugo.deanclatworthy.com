@@ -98,9 +98,9 @@ function solarEventUtc(parts, sunrise) {
 
 function currentSeason(parts) {
   const date = parts.month * 100 + parts.day;
-  if (date >= 320 && date < 621) return "spring";
-  if (date >= 621 && date < 922) return "summer";
-  if (date >= 922 && date < 1221) return "autumn";
+  if (date >= 301 && date < 601) return "spring";
+  if (date >= 601 && date < 901) return "summer";
+  if (date >= 901 && date < 1201) return "autumn";
   return "winter";
 }
 
