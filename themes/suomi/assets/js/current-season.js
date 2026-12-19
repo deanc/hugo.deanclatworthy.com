@@ -8,6 +8,11 @@ const phasePicker = document.querySelector("[data-day-phase-picker]");
 const sceneWrap = document.querySelector(".scene-wrap");
 const sceneExperience = document.querySelector("[data-season-experience]");
 const sceneLoader = document.querySelector("[data-scene-loader]");
+const animatedScenes = [...document.querySelectorAll("canvas[data-motion]")].map(canvas => ({
+  canvas,
+  panel: canvas.closest(".season-panel"),
+  scene: canvas.closest(".season-scene"),
+}));
 const seasonInputs = [...document.querySelectorAll('input[name="season"]')];
 let manualPhase = null;
 let sceneInView = false;
@@ -164,14 +169,14 @@ async function showPhase(stack, phase, animate = true) {
 
   stack.dataset.phase = phase;
   scene.dataset.dayPhase = phase;
+  updateMotionState();
 
   if (firstLoad || !animate || reducedMotion.matches) {
     stack.classList.remove("is-transitioning");
-    current.classList.add("is-visible");
-    if (next !== current) {
-      next.classList.remove("is-visible");
-      clearLayer(next);
-    }
+    target.classList.add("is-visible");
+    const unused = target === current ? next : current;
+    unused.classList.remove("is-visible");
+    clearLayer(unused);
     return true;
   }
 
@@ -226,6 +231,7 @@ function transitionToPanel(currentPanel, targetPanel) {
   if (currentPanel === targetPanel) return Promise.resolve();
 
   targetPanel.classList.add("is-transitioning-in");
+  updateMotionState();
   if (reducedMotion.matches) return Promise.resolve();
 
   return new Promise(resolve => {
@@ -265,15 +271,26 @@ async function selectSeason(input) {
   currentPanel.classList.remove("is-active");
   targetPanel.classList.add("is-active");
   targetPanel.classList.remove("is-transitioning-in", "is-visible");
+  updateMotionState();
   setSceneBusy(false);
   storeSeason(season);
 }
 
 function updateMotionState() {
-  sceneWrap?.classList.toggle(
-    "motion-paused",
-    reducedMotion.matches || document.hidden || !sceneInView
-  );
+  const paused = reducedMotion.matches || document.hidden || !sceneInView;
+
+  // Delay each module until its painting is decoded and visible. Leave
+  // the painting in place when the browser can't load or render the effect.
+  for (const item of animatedScenes) {
+    const visible = item.panel.matches(".is-active, .is-transitioning-in");
+    const phase = !paused && visible ? item.scene.dataset.dayPhase : null;
+    if (phase && !item.motion) {
+      item.motion = import(item.canvas.dataset.motion)
+        .then(module => module.createMotion(item.canvas))
+        .catch(() => null);
+    }
+    item.motion?.then(setPhase => setPhase?.(phase));
+  }
 }
 
 function updatePhasePicker(selected) {

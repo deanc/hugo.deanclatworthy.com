@@ -7,6 +7,10 @@ theme: [suomi, dean]
 summaryLength: 25
 enableGitInfo: true
 
+# The assets mount points at static/, so keep generated editor files out of it.
+build:
+  noJSConfigInAssets: true
+
 module:
   mounts:
     # Lossless source images are build inputs and are never published directly.

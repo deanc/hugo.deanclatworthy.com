@@ -1,0 +1,4 @@
+{{- $options := dict "format" "esm" "minify" true "targetPath" (printf "js/%s.min.js" .) -}}
+{{- with resources.Get (printf "js/%s.js" .) | js.Build $options | fingerprint }}
+  <canvas class="scene-canvas" data-motion="{{ .RelPermalink }}" aria-hidden="true" hidden></canvas>
+{{- end }}

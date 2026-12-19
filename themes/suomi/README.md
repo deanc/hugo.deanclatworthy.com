@@ -12,14 +12,14 @@ The normal site configuration loads `suomi` first and `dean` as a fallback.
 
 ## Footprint
 
-- Minimal page-specific JavaScript: a 4.6 KB minified season, daylight and motion helper on the homepage and a 510-byte inline-video helper on the portfolio
+- Minimal page-specific JavaScript: season and daylight controls on the homepage and an inline-video helper on the portfolio
 - System fonts only
 - Light and dark palettes that follow the operating-system preference until manually overridden; explicit choices persist across visits
 - Native radio controls, forms, anchors and `<details>` disclosures
 - Sixteen season and time-of-day AVIF scene images with WebP fallbacks; only the active image is loaded
 - Native radio-button switching with automatic seasons based on Finland's calendar
 - Dawn, day, dusk and night selection based on Helsinki sunrise and sunset calculations
-- Season-specific inline SVG/CSS animation with `prefers-reduced-motion` support
+- Each season lazy-loads its own Canvas 2D overlay when visible. Visitors who prefer reduced motion see the original painting without loading the animation.
 - Continuous motion pauses while the scene is off-screen or the browser tab is hidden
 - Click-to-load Vimeo embeds with local preview images, so third-party video resources load only after interaction
 - Separate minified inner-page stylesheet so the homepage does not pay for article, portfolio or skills-page styles
