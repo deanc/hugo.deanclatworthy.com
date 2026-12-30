@@ -1,0 +1,75 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "post" }}
+{{- $visiblePosts := cond hugo.IsDevelopment $posts (where $posts "Draft" false) }}
+{{- $years := $visiblePosts.GroupByPublishDate "2006" }}
+{{- $arrow := partial "link-arrow.html" . }}
+<section class="writing-page page-width">
+  <header class="writing-heading">
+    <div>
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+      {{ with site.Home.OutputFormats.Get "RSS" }}
+      <a href="{{ .RelPermalink }}" type="application/rss+xml">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="4" cy="16" r="1" fill="currentColor"/>
+          <path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14"/>
+        </svg>
+        RSS feed
+      </a>
+      {{ end }}
+    </div>
+    {{ partial "writing-scene.html" . }}
+  </header>
+
+  <div class="writing-tools" role="search" aria-label="Writing" hidden>
+    <label class="writing-search">
+      <span class="visually-hidden">Search posts</span>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/>
+      </svg>
+      <input type="search" placeholder="Search posts" autocomplete="off">
+    </label>
+    <div class="writing-year-filter">
+      <select aria-label="Filter by year">
+        <option value="">All years</option>
+        {{ range $years }}<option value="{{ .Key }}">{{ .Key }}</option>{{ end }}
+      </select>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 5.5 5 5 5-5"/>
+      </svg>
+    </div>
+    <span role="status"></span>
+  </div>
+
+  <div class="writing-empty" hidden>
+    <p>No posts match your search.</p>
+    <button type="button">Clear filters</button>
+  </div>
+
+  {{ range $years }}
+  <section class="writing-year" aria-labelledby="year-{{ .Key }}">
+    <h2 id="year-{{ .Key }}">{{ .Key }}</h2>
+    <ul role="list">
+      {{ range .Pages }}
+      <li data-search="{{ .Description }}{{ with .Params.tags }} {{ delimit . " " }}{{ end }}">
+        <a class="writing-entry" href="{{ .RelPermalink }}">
+          {{ partial "home-thumbnail.html" . }}
+          <span>
+            <strong>{{ .Title }}</strong>
+            <small>
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time> · {{ .ReadingTime }} min read
+              {{ if .Draft }} <span class="unpublished-label">Unpublished</span>{{ end }}
+            </small>
+          </span>
+          {{ $arrow }}
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+</section>
+{{ with resources.Get "js/writing.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
+{{ end }}
