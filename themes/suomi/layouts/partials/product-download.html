@@ -1,5 +1,5 @@
 {{- with .Params.download_url -}}
-<a class="primary-action" href="{{ . }}">{{ $.Params.download_label | default "Download free trial" }} <span aria-hidden="true">↓</span></a>
+<a class="primary-action" href="{{ . }}">{{ $.Params.download_label | default "Download free trial" }} {{ partial "software-icon.html" "download" }}</a>
 {{- else -}}
-<button class="primary-action" type="button" data-preview-dialog="download-preview">Download free trial <span aria-hidden="true">↓</span></button>
+<button class="primary-action" type="button" data-preview-dialog="download-preview">Download free trial {{ partial "software-icon.html" "download" }}</button>
 {{- end -}}

@@ -1,11 +1,16 @@
 {{- $path := strings.TrimPrefix "/" .src -}}
 {{- $master := printf "image-sources/%s.png" (strings.TrimSuffix (path.Ext $path) $path) -}}
 {{- $source := resources.Get $master -}}
+{{- /* SharePilot’s overview and settings masters contain JPEG data despite
+       their PNG extensions. Use the public JPEG if Hugo can't read a master. */ -}}
+{{- if not (and $source $source.Width) -}}
+  {{- $source = resources.Get $path -}}
+{{- end -}}
 {{- $sizes := .sizes | default "(max-width: 720px) calc(100vw - 64px), 960px" -}}
 {{- with $source -}}
   {{- $avif := slice -}}
   {{- $webp := slice -}}
-  {{- range slice 128 480 800 1200 1600 2000 -}}
+  {{- range $.widths | default (slice 128 480 800 1200 1600 2000) -}}
     {{- if le . $source.Width -}}
       {{- $a := $source.Resize (printf "%dx avif q73" .) -}}
       {{- $w := $source.Resize (printf "%dx webp q86" .) -}}

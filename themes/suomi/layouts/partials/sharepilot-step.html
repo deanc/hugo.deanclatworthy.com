@@ -1,0 +1,42 @@
+<svg class="step-scene" viewBox="0 0 174 112" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 96h163m-148 6h30m7 0h8m36 0h43m-70 5h24" opacity=".5"/>
+  {{ if eq . "drive" }}
+  <!-- Network drive and a new share -->
+  <path d="M21 61c-22-2-17 26 7 26M71 12q14-12 28 0m-23 5q9-8 18 0m-13 5q4-4 8 0"/>
+  <rect x="22" y="46" width="114" height="46" rx="7" fill="var(--soft)"/>
+  <path d="M23 51 35 33q2-3 6-3h76q4 0 6 3l12 18q-2-5-7-5H30q-5 0-7 5Z" fill="var(--surface)"/>
+  <path d="M32 92v4h15v-4m63 0v4h14v-4"/>
+  <rect x="30" y="54" width="78" height="12" rx="3" fill="var(--surface)"/>
+  <rect x="30" y="72" width="78" height="12" rx="3" fill="var(--surface)"/>
+  <path d="M37 60h22m-22 18h22m39-18h2m-2 18h2M119 55h6"/>
+  <circle cx="133" cy="76" r="20" fill="#ffbf64" stroke="#173552"/>
+  <path d="M133 66v20m-10-10h20" stroke="#173552" stroke-width="2.6"/>
+  <path d="M16 23h12m-6-6v12m121 6h9m-4.5-4.5v9"/>
+  {{ else if eq . "rules" }}
+  <!-- A rules window with a clock -->
+  <rect x="19" y="13" width="113" height="83" rx="8" fill="var(--surface)"/>
+  <path d="M19 30V21q0-8 8-8h97q8 0 8 8v9Z" fill="var(--soft)"/>
+  <path d="M28 22h.1m7 0h.1m7 0h.1" stroke-width="3"/>
+  <path d="M35 46h80M35 63h80M35 80h80"/>
+  <g fill="var(--soft)">
+    <circle cx="55" cy="46" r="5"/>
+    <circle cx="88" cy="63" r="5"/>
+    <circle cx="66" cy="80" r="5"/>
+  </g>
+  <circle cx="131" cy="69" r="27" fill="var(--surface)"/>
+  <circle cx="131" cy="69" r="22" fill="#ffbf64" stroke="none"/>
+  <path d="M131 54v15l10 6" stroke="#173552" stroke-width="2.4"/>
+  <path d="M5 46h7m-3.5-3.5v7M146 23h13m-6.5-6.5v13"/>
+  {{ else if eq . "menubar" }}
+  <!-- A mounted folder in Finder -->
+  <rect x="16" y="17" width="130" height="79" rx="8" fill="var(--surface)"/>
+  <path d="M52 17v79H24q-8 0-8-8V25q0-8 8-8Z" fill="var(--soft)"/>
+  <path d="M25 26h.1m7 0h.1m7 0h.1" stroke-width="3"/>
+  <path d="M52 36h94m-81-6-4-4 4-4m8 0 4 4-4 4m51-4h10M25 46h17m-17 9h12m-12 9h17m-17 9h14m-14 9h9" opacity=".7"/>
+  <path d="M77 77V50q0-3 3-3h13l6 6h17q3 0 3 3v21Z" fill="var(--soft)"/>
+  <path d="m77 76-3-15q0-3 3-3h42q3 0 3 3l-3 15q0 3-4 3H81q-4 0-4-3Z" fill="#ffbf64" stroke="#173552"/>
+  <circle cx="143" cy="78" r="18" fill="var(--surface)"/>
+  <path d="m135 78 6 6 10-12" stroke-width="2.6"/>
+  <path d="M154 45h12m-6-6v12M6 17h5M8.5 14.5v5"/>
+  {{ end }}
+</svg>

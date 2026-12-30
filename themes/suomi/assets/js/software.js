@@ -9,3 +9,20 @@ document.querySelectorAll("[data-preview-dialog]").forEach((button) => {
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
 });
+
+document.querySelectorAll(".rule-example").forEach((example) => {
+  const conditions = [...example.querySelectorAll("input")];
+  const result = example.querySelector(".rule-result");
+  const ready = result.textContent;
+  example.querySelector("[data-rule-hint]").textContent =
+    "Change the conditions to try this example.";
+  const showResult = () => {
+    const missing = conditions.filter(input => !input.checked);
+    if (!missing.length) result.textContent = ready;
+    else if (missing.length === 1) result.textContent = `Waiting for ${missing[0].dataset.waiting}.`;
+    else result.textContent = `Waiting for ${missing.length} conditions.`;
+  };
+  conditions.forEach(input => { input.hidden = false; });
+  example.addEventListener("change", showResult);
+  showResult();
+});

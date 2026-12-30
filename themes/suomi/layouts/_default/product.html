@@ -1,118 +1,164 @@
 {{ define "main" }}
 {{ $localizedPricing := and (not .Params.preview_release) .Params.paddle_price_id .Params.paddle_client_token }}
-<article class="product-page"{{ if $localizedPricing }} data-paddle-price-id="{{ .Params.paddle_price_id }}" data-paddle-client-token="{{ .Params.paddle_client_token }}"{{ end }}>
-  <section class="product-hero page-width" aria-labelledby="product-title">
-    <header class="product-hero-copy">
+{{ $screenWidths := slice 800 1200 1600 2000 }}
+<article class="product-page page-width"{{ if $localizedPricing }} data-paddle-price-id="{{ .Params.paddle_price_id }}" data-paddle-client-token="{{ .Params.paddle_client_token }}"{{ end }}>
+  <section class="product-hero" aria-labelledby="product-title">
+    <header>
       <div class="product-brand">
-        {{ partial "software-image.html" (dict "src" .Params.icon "alt" "" "class" "app-icon" "sizes" "40px") }}
-        <p>{{ .Title }} <span>for Mac</span></p>
+        {{ partial "software-image.html" (dict "src" .Params.icon "alt" "" "class" "app-icon" "sizes" "56px") }}
+        <p><strong>{{ .Title }}</strong> {{ .Params.platform }}</p>
       </div>
-      <h1 id="product-title">Keep your network<br><em>drives connected.</em></h1>
+      <h1 id="product-title">{{ .Params.tagline }}</h1>
       <p class="product-lede">{{ .Params.hero_summary | default .Params.summary }}</p>
       <div class="product-actions">
         {{ partial "product-download.html" . }}
-        <a class="product-text-link" href="#availability">Pricing <span aria-hidden="true">→</span></a>
+        <a href="#availability">Pricing {{ partial "link-arrow.html" . }}</a>
       </div>
-      {{ if .Params.trial_no_card }}<p class="product-trial-reassurance">No account or credit card needed.</p>{{ end }}
-      <p class="product-requirements">{{ .Params.platform }} <span aria-hidden="true">·</span> <a href="#installation">Installation &amp; macOS approval</a>{{ with .Params.changelog_url }} <span aria-hidden="true">·</span> <a href="{{ . | relURL }}">Changelog</a>{{ end }}</p>
+      {{ if .Params.trial_no_card }}<p class="product-note">No account or credit card needed.</p>{{ end }}
+      <div class="product-requirements">
+        <a href="#installation">Installation &amp; macOS approval</a>
+        {{ with .Params.changelog_url }}<a href="{{ . | relURL }}">Changelog</a>{{ end }}
+        <a href="#faq">FAQ</a>
+      </div>
     </header>
-    <figure class="product-showcase">
-      <a class="product-screenshot-window" href="{{ .Params.image | relURL }}" target="_blank" rel="noopener" aria-label="Open full-size SharePilot screenshot (opens in a new tab)">
-        {{ partial "software-image.html" (dict "src" .Params.image "alt" .Params.image_alt "class" "product-overview" "sizes" "(max-width: 720px) calc(100vw - 32px), (max-width: 1134px) calc(100vw - 54px), 1080px" "eager" true) }}
+    <figure>
+      <a class="product-screen product-desktop" href="{{ .Params.image | relURL }}" target="_blank" rel="noopener" aria-label="View full-size SharePilot screenshot (opens in a new tab)">
+        {{ $sizes := "(max-width: 760px) calc(84vw - 27px), (max-width: 980px) calc(40vw - 22px), (max-width: 1134px) calc(44vw - 24px), 472px" }}
+        {{ partial "software-image.html" (dict "src" .Params.image "alt" .Params.image_alt "sizes" $sizes "widths" $screenWidths "eager" true) }}
+        <span>{{ partial "software-icon.html" "zoom" }}</span>
       </a>
-      <figcaption>Development build with an example share. No active server connection. <a href="{{ .Params.image | relURL }}" target="_blank" rel="noopener">View full-size screenshot <span aria-hidden="true">↗</span></a></figcaption>
+      <figcaption>Development build with an example share. No active server connection.</figcaption>
     </figure>
   </section>
 
-  <div class="product-trust page-width" aria-label="At a glance">
-    <span>Built natively for macOS</span><span>Passwords in Keychain</span><span>No analytics or telemetry</span>
-  </div>
+  <ul class="product-trust" aria-label="At a glance">
+    <li>{{ partial "software-icon.html" "mac" }} Built natively for macOS</li>
+    <li>{{ partial "software-icon.html" "key" }} Passwords in Keychain</li>
+    <li>{{ partial "software-icon.html" "privacy" }} No analytics or telemetry</li>
+  </ul>
 
-  <section class="product-section page-width" id="how-it-works" aria-labelledby="everyday-title">
-    <div class="product-section-heading"><p class="eyebrow">How it works</p><h2 id="everyday-title">Your shares.<br><em>Three steps to set up.</em></h2></div>
-    <div class="product-feature-grid">
-      {{ range .Params.features }}
-      <div class="product-feature">
-        {{ partial "software-icon.html" .icon }}
-        <h3>{{ .title }}</h3><p>{{ .text }}</p>
+  <section class="product-section" id="how-it-works" aria-labelledby="everyday-title">
+    <h2 id="everyday-title">How it works</h2>
+    <ol class="product-features" role="list">
+      {{ range $index, $step := .Params.features }}
+      <li>
+        <div class="step-art">
+          {{ partial "sharepilot-step.html" $step.icon }}
+          {{ if lt (add $index 1) (len $.Params.features) }}
+          <svg class="step-path" viewBox="0 0 160 50" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 32Q74-8 155 32" stroke-dasharray="4 7"/>
+            <path d="m148 17 8 15-17 3"/>
+          </svg>
+          {{ end }}
+        </div>
+        <h3><span aria-hidden="true">{{ add $index 1 }}</span>{{ $step.title }}</h3>
+        <p>{{ $step.text }}</p>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+
+  <section class="product-section product-split product-rules" aria-labelledby="rules-title">
+    <div>
+      <h2 id="rules-title">When should a drive connect?</h2>
+      <p>Keep your home NAS for your home network. Connect work files when your VPN is available. Bring a project share online when you open an app.</p>
+      <p>Use all, any or none of your conditions. Each share gets its own rules, and the status view explains what it’s waiting for.</p>
+      <p class="product-note">Conditions include Wi-Fi, VPN service, running apps, time of day and power.</p>
+    </div>
+    <div class="rule-example">
+      <div class="rule-drive">
+        {{ partial "software-icon.html" "drive" }}
+        <div><h3>Studio files</h3><p>Connect when all conditions match</p></div>
       </div>
+      <p class="product-note" data-rule-hint>An example setup in SharePilot.</p>
+      <label><input type="checkbox" checked hidden data-waiting="the Studio Wi-Fi network"> On the Studio Wi-Fi network</label>
+      <label><input type="checkbox" checked hidden data-waiting="Final Cut Pro to open"> Final Cut Pro is running</label>
+      <label><input type="checkbox" checked hidden data-waiting="the Mac to be plugged in"> Mac is plugged in</label>
+      <p class="rule-result" role="status">Ready to connect to Studio files.</p>
+    </div>
+  </section>
+
+  <section class="product-section product-split product-settings" aria-labelledby="settings-title">
+    <div>
+      <h2 id="settings-title">Connection and mounting options</h2>
+      <p>Choose how each share mounts, where it appears and when it disconnects. The settings stay close to the thing they control.</p>
+      <figure>
+        {{ $settings := "/img/software/sharepilot/settings.jpg" }}
+        <a class="product-screen" href="{{ $settings | relURL }}" target="_blank" rel="noopener" aria-label="View full-size SharePilot settings (opens in a new tab)">
+          {{ partial "software-image.html" (dict "src" $settings "alt" "SharePilot settings for the example Studio files share, showing connection, guest access, read-only and Finder options." "sizes" "(max-width: 760px) calc(100vw - 32px), (max-width: 1134px) calc(46vw - 25px), 500px" "widths" $screenWidths) }}
+          <span>{{ partial "software-icon.html" "zoom" }}</span>
+        </a>
+        <figcaption>Connection and mounting settings in the native app.</figcaption>
+      </figure>
+    </div>
+    <div class="product-details">
+      {{ range .Params.details }}
+      <div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
       {{ end }}
     </div>
   </section>
 
-  <section class="product-rules-section page-width" aria-labelledby="rules-title">
-    <div class="product-rules-copy">
-      <p class="eyebrow">Your setup, your rules</p>
-      <h2 id="rules-title">The right drive.<br><em>At the right time.</em></h2>
-      <p>Keep your home NAS for your home network. Connect work files when your VPN is available. Bring a project share online when you open an app.</p>
-      <p>Use all, any or none of your conditions. Each share gets its own rules, and the status view explains what it’s waiting for.</p>
-      <ul class="product-rule-types" aria-label="Available connection conditions"><li>Wi-Fi</li><li>VPN service</li><li>Running apps</li><li>Time of day</li><li>Power</li><li>And more</li></ul>
-    </div>
-    <div class="product-rule-example">
-      <p class="rule-example-label">An example setup</p>
-      <div class="rule-example-share">{{ partial "software-icon.html" "menubar" }}<div><strong>Studio files</strong><span>Connect when all conditions match</span></div></div>
-      <div class="rule-example-row"><span>Wi-Fi network</span><strong>Studio</strong></div>
-      <div class="rule-example-row"><span>Running app</span><strong>Final Cut Pro</strong></div>
-      <div class="rule-example-row"><span>Power source</span><strong>Plugged in</strong></div>
-      <p class="rule-example-result"><span aria-hidden="true">↳</span> Ready for the next editing session.</p>
-      <small>Illustrative rules. Configure these in SharePilot.</small>
-    </div>
-  </section>
-
-  <section class="product-settings-section page-width" aria-labelledby="settings-title">
-    <div class="product-section-heading"><p class="eyebrow">Connection and mounting options</p><h2 id="settings-title">Set it up once.<br><em>Keep control.</em></h2><p>Choose how each share mounts, where it appears and when it disconnects. The settings stay close to the thing they control.</p></div>
-    <figure class="product-settings-figure">
-      <div class="product-settings-crop">{{ partial "software-image.html" (dict "src" "/img/software/sharepilot/settings.jpg" "alt" "SharePilot settings for the example Studio files share, showing connection, guest access, read-only and Finder options." "sizes" "(max-width: 720px) calc(100vw - 64px), 960px") }}</div>
-      <figcaption>Connection and mounting settings in the native app.</figcaption>
-    </figure>
-    <div class="product-detail-grid">{{ range .Params.details }}<div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}</div>
-  </section>
-
-  <section class="product-availability page-width" id="availability" aria-labelledby="availability-title">
-    {{ partial "software-image.html" (dict "src" .Params.icon "alt" "" "class" "app-icon" "sizes" "72px") }}
-    <p class="eyebrow">{{ .Title }} for Mac</p>
-    <h2 id="availability-title">Try it on<br><em>your own network.</em></h2>
-    <p>{{ .Params.trial_days }} days to try every feature supported by your Mac. {{ if .Params.preview_release }}Purchases aren’t available yet; paid activation will require a future commercial build.{{ else }}Then a one-time licence to keep your shares connected.{{ end }}</p>
-    <div class="product-price-card">
-      <div class="product-price"><strong data-product-price>{{ .Params.price }}</strong><span>{{ if .Params.preview_release }}Planned one-time price{{ else }}One-time purchase{{ end }}</span><small>No subscription.{{ if .Params.price_is_placeholder }} Price to be confirmed.{{ end }}</small></div>
-      <div class="product-price-actions">
+  <section class="product-availability" id="availability" aria-labelledby="availability-title">
+    <h2 id="availability-title">Pricing</h2>
+    <div class="product-options">
+      <div>
+        <h3>{{ .Params.trial_days }}-day free trial</h3>
+        <p>Try every feature supported by your Mac.{{ if .Params.trial_no_card }} No account or credit card needed.{{ end }}</p>
         {{ partial "product-download.html" . }}
-        {{ with .Params.purchase_url }}<a class="product-text-link" href="{{ . }}">{{ $.Params.purchase_label | default "Buy SharePilot" }} <span aria-hidden="true">↗</span></a>{{ else }}{{ if .Params.preview_release }}<small>Purchases coming soon</small>{{ else }}<button class="product-text-link" type="button" data-preview-dialog="purchase-preview">Buy SharePilot <span aria-hidden="true">↗</span></button>{{ end }}{{ end }}
-        {{ if not .Params.download_url }}<small>Preview · download and checkout coming soon</small>{{ end }}
+        <p class="product-note"><a href="#installation">Read the installation notes</a> before opening the app. macOS may require first-launch approval.</p>
+        {{ if not .Params.download_url }}<noscript><p>The download will be linked here before launch.</p></noscript>{{ end }}
+      </div>
+      <div>
+        <h3><span data-product-price>{{ .Params.price }}</span> <small>{{ if .Params.preview_release }}Planned one-time price{{ else }}One-time purchase{{ end }}</small></h3>
+        <p>No subscription. {{ .Params.license_summary }}{{ if .Params.price_is_placeholder }} Price to be confirmed.{{ end }}</p>
+        {{ if .Params.purchase_url }}
+        <a class="primary-action" href="{{ .Params.purchase_url }}">{{ .Params.purchase_label | default "Buy SharePilot" }} <span aria-hidden="true">↗</span></a>
+        {{ else if .Params.preview_release }}
+        <p>Purchases aren’t available yet. Paid activation will require a future commercial build.</p>
+        {{ else }}
+        <button class="primary-action" type="button" data-preview-dialog="purchase-preview">Buy SharePilot <span aria-hidden="true">↗</span></button>
+        {{ end }}
+        {{ if $localizedPricing }}<p class="product-note" data-product-price-note role="status">USD base price. Local price and tax confirmed at checkout.</p>{{ end }}
       </div>
     </div>
-    {{ if $localizedPricing }}<p class="product-trial-note" data-product-price-note role="status">USD base price. Local price and tax confirmed at checkout.</p>{{ end }}
-    {{ with .Params.license_summary }}<p class="product-license-note">{{ . }}</p>{{ end }}
-    {{ if .Params.trial_no_card }}<p class="product-trial-note">No account or credit card needed for the trial.</p>{{ end }}
-    <p class="product-trial-note"><a href="#installation">Read the installation notes</a> before opening the app. macOS may require first-launch approval.</p>
-    {{ if not .Params.download_url }}<noscript><p>The download will be linked here before launch.</p></noscript>{{ end }}
-    <p class="product-availability-note">Made by <a href="{{ "about.html" | relURL }}">Dean Clatworthy</a> in Helsinki, Finland.</p>
-    {{ if or .Params.privacy_url .Params.terms_url .Params.refund_url }}
-    <p class="product-availability-note">
+    <div class="product-links">
+      <span>Made by <a href="{{ "about.html" | relURL }}">Dean Clatworthy</a> in Helsinki, Finland.</span>
       {{ with .Params.privacy_url }}<a href="{{ . | relURL }}">Privacy policy</a>{{ end }}
-      {{ if and .Params.privacy_url .Params.terms_url }} · {{ end }}
       {{ with .Params.terms_url }}<a href="{{ . | relURL }}">Terms of use</a>{{ end }}
-      {{ with .Params.refund_url }} · <a href="{{ . | relURL }}">Refund policy</a>{{ end }}
-      · <a href="{{ "contact.html?subject=SharePilot%20support#my-form" | relURL }}" data-contact-cta>Contact support</a>
-    </p>
-    {{ end }}
-  </section>
-  <section class="product-installation page-width" id="installation" aria-labelledby="installation-title">
-    <div class="product-installation-heading">
-      <p class="eyebrow">Download and setup</p>
-      <h2 id="installation-title">A quick note<br><em>before you install.</em></h2>
-      <p>{{ .Params.platform }}. Intel and Apple Silicon.</p>
-      {{ with .Params.download_note }}<p class="product-release-note">{{ $.RenderString (dict "display" "inline") . }}</p>{{ end }}
+      {{ with .Params.refund_url }}<a href="{{ . | relURL }}">Refund policy</a>{{ end }}
+      <a href="{{ .Params.cta_url | relURL }}" data-contact-cta>Contact support</a>
     </div>
-    <ol class="product-installation-steps">
+  </section>
+
+  <section class="product-section product-split product-installation" id="installation" aria-labelledby="installation-title">
+    <div>
+      <h2 id="installation-title">Installation</h2>
+      <p>{{ .Params.platform }}. Intel and Apple Silicon.</p>
+      {{ with .Params.download_note }}<p class="product-note">{{ $.RenderString (dict "display" "inline") . }}</p>{{ end }}
+    </div>
+    <ol class="product-steps">
       <li><h3>Move it to Applications.</h3><p>Extract the downloaded ZIP and read <code>READ-ME-FIRST.txt</code>. Quit any existing copy, then move SharePilot into Applications.</p></li>
       <li><h3>Approve the first launch.</h3><p>If macOS blocks the app and you trust the source, use System Settings → Privacy &amp; Security → Open Anyway, where available. SharePilot uses an ad hoc signature and is not Developer ID signed or notarised.</p></li>
-      <li><h3>Keep your setup when you update.</h3><p>Updates are manual and preserve your settings and original trial/licence data. macOS may ask for Keychain approval again. Use “Retry Keychain access” in SharePilot and respond to the macOS prompt.</p></li>
+      <li><h3>Keep your setup when you update.</h3><p>Updates preserve your settings and original trial/licence data. macOS may ask for Keychain approval again. Use “Retry Keychain access” in SharePilot and respond to the macOS prompt.</p></li>
     </ol>
   </section>
-  <section class="product-faq page-width" aria-labelledby="faq-title">
-    <div><p class="eyebrow">A few more details</p><h2 id="faq-title">Good questions.</h2><p>Something else on your mind?<br><a href="{{ .Params.cta_url | relURL }}" data-contact-cta>Ask me about {{ .Title }} <span aria-hidden="true">↗</span></a></p></div>
-    <div class="product-faq-list">{{ range .Params.faq }}<details{{ with .id }} id="{{ . }}"{{ end }}><summary>{{ .question }}<span aria-hidden="true">+</span></summary><p>{{ $.RenderString (dict "display" "inline") .answer }}</p></details>{{ end }}</div>
+
+  <section class="product-section product-split product-faq" id="faq" aria-labelledby="faq-title">
+    <div>
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <p>Something else on your mind?<br><a href="{{ .Params.cta_url | relURL }}" data-contact-cta>Ask me about {{ .Title }} {{ partial "link-arrow.html" . }}</a></p>
+    </div>
+    <div class="product-faq-list">
+      {{ range .Params.faq }}
+      <h3>{{ .topic }}</h3>
+      {{ range .questions }}
+      <details{{ with .id }} id="{{ . }}"{{ end }}>
+        <summary>{{ .question }}<span aria-hidden="true"></span></summary>
+        <p>{{ $.RenderString (dict "display" "inline") .answer }}</p>
+      </details>
+      {{ end }}
+      {{ end }}
+    </div>
   </section>
   {{ if not .Params.download_url }}
   <dialog class="product-preview-dialog" id="download-preview" aria-labelledby="download-preview-title">
