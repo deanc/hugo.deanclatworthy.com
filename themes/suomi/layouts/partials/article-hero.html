@@ -1,8 +1,8 @@
-{{- $image := .Params.image -}}
+{{- $image := .page.Params.image -}}
 {{- if reflect.IsSlice $image }}{{ $image = index $image 0 }}{{ end -}}
 {{- with $image -}}
   {{- $originalURL := . | relURL -}}
-  {{- $alt := default $.Title $.Params.image_alt -}}
+  {{- $alt := default $.page.Title $.page.Params.image_alt -}}
   {{- $resourcePath := . | strings.TrimPrefix "/" -}}
   {{- $extension := path.Ext $resourcePath -}}
   {{- $masterPath := printf "image-sources/%s.png" (strings.TrimSuffix $extension $resourcePath) -}}
@@ -11,8 +11,16 @@
     {{- $source = resources.Get $resourcePath -}}
   {{- end -}}
   {{- if $source -}}
+    {{- $sizes := "(max-width: 712px) calc(100vw - 32px), (max-width: 760px) 680px, min(50vw - 27px, 66svh, 540px)" -}}
+    {{- if eq $.cover "article-thumbnail" -}}
+      {{- $sizes = printf "%dpx" $source.Width -}}
+    {{- else if or (not $.cover) (eq $.cover "article-banner") -}}
+      {{- $sizes = "(max-width: 712px) calc(100vw - 32px), 680px" -}}
+    {{- else if eq $.cover "article-wide" -}}
+      {{- $sizes = "(max-width: 720px) calc(100vw - 32px), min(100vw - 54px, clamp(680px, 105svh, 1080px))" -}}
+    {{- end -}}
     {{- $candidateWidths := slice -}}
-    {{- range slice 400 768 980 -}}
+    {{- range slice 400 768 1080 -}}
       {{- if le . $source.Width -}}
         {{- $candidateWidths = $candidateWidths | append . -}}
       {{- end -}}
@@ -32,11 +40,11 @@
       <source
         type="image/avif"
         srcset="{{ delimit $avifSrcset ", " }}"
-        sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 1034px) calc(100vw - 54px), 980px">
+        sizes="{{ $sizes }}">
       <source
         type="image/webp"
         srcset="{{ delimit $webpSrcset ", " }}"
-        sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 1034px) calc(100vw - 54px), 980px">
+        sizes="{{ $sizes }}">
       <img
         class="article-hero"
         src="{{ $originalURL }}"
@@ -51,8 +59,8 @@
       class="article-hero"
       src="{{ $originalURL }}"
       alt="{{ $alt }}"
-      {{ with $.Params.image_width }}width="{{ . }}"{{ end }}
-      {{ with $.Params.image_height }}height="{{ . }}"{{ end }}
+      {{ with $.page.Params.image_width }}width="{{ . }}"{{ end }}
+      {{ with $.page.Params.image_height }}height="{{ . }}"{{ end }}
       loading="eager"
       fetchpriority="high">
   {{- end -}}

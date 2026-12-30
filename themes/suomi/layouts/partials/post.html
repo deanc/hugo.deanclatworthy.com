@@ -1,0 +1,78 @@
+{{- $arrow := partial "link-arrow.html" . }}
+{{- $archive := "archive.html" | relURL }}
+{{- $hasContents := ge (len .Fragments.Identifiers) 3 }}
+{{- $cover := "" }}
+{{- if .Params.image }}
+  {{- $cover = "article-illustrated" }}
+  {{- if and .Params.image_width .Params.image_height }}
+    {{- if lt .Params.image_width 300 }}
+      {{- $cover = "article-thumbnail" }}
+    {{- else if gt .Params.image_width (mul 3 .Params.image_height) }}
+      {{- $cover = "article-banner" }}
+    {{- else if and (ge .Params.image_width 900) (ge (mul 5 .Params.image_width) (mul 8 .Params.image_height)) }}
+      {{- $cover = "article-wide" }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+<article class="article-page page-width">
+  {{ if and .Draft hugo.IsDevelopment }}
+  <aside class="draft-notice" role="status">
+    <strong>Unpublished draft</strong>
+    <span>This page is visible only in Hugo development mode.</span>
+  </aside>
+  {{ end }}
+  <header class="article-heading{{ with $cover }} {{ . }}{{ end }}">
+    <div>
+      <a class="article-back" href="{{ $archive }}">{{ $arrow }} Writing</a>
+      <h1{{ if gt (strings.RuneCount .Title) 55 }} class="long-title"{{ end }}>{{ .Title }}</h1>
+      <div class="article-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+        <span>
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/>
+          </svg>
+          {{ .ReadingTime }} min read
+        </span>
+      </div>
+    </div>
+    {{ if .Params.image }}{{ partial "article-hero.html" (dict "page" . "cover" $cover) }}{{ end }}
+  </header>
+
+  <div class="article-body">
+    {{ if $hasContents }}
+    <details class="article-contents">
+      <summary>In this article</summary>
+      {{ .Fragments.ToHTML 2 4 false }}
+    </details>
+    {{ end }}
+    <div class="prose article-prose">
+      {{ .Content }}
+    </div>
+  </div>
+
+  <div class="article-end">
+    {{ with site.RegularPages.Related . | first 3 }}
+    <aside class="related-posts" aria-labelledby="related-title">
+      <h2 id="related-title">Continue reading</h2>
+      <ul role="list">
+        {{ range . }}
+        <li>
+          <a href="{{ .RelPermalink }}">
+            {{ partial "home-thumbnail.html" . }}
+            <span>
+              <strong>{{ .Title }}</strong>
+              <small>{{ .Date.Format "2 Jan 2006" }} · {{ .ReadingTime }} min read</small>
+            </span>
+            {{ $arrow }}
+          </a>
+        </li>
+        {{ end }}
+      </ul>
+    </aside>
+    {{ end }}
+    <a class="article-back" href="{{ $archive }}">{{ $arrow }} All writing</a>
+  </div>
+</article>
+{{ with resources.Get "js/post.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}

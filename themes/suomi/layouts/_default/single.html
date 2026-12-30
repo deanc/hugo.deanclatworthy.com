@@ -1,44 +1,23 @@
 {{ define "main" }}
-<article class="prose-page page-width{{ if eq .Section "post" }} article-page{{ end }}">
-  {{ if and (eq .Section "post") .Draft hugo.IsDevelopment }}
-  <aside class="draft-notice" role="status">
-    <strong>Unpublished draft</strong>
-    <span>This page is visible only in Hugo development mode.</span>
-  </aside>
-  {{ end }}
+{{ if eq .Section "post" }}
+  {{ partial "post.html" . }}
+{{ else }}
+<article class="prose-page page-width">
   <header class="page-heading">
     <div class="page-heading-copy">
-      <p class="eyebrow">{{ if eq .Section "post" }}Writing{{ else }}{{ with .Params.eyebrow }}{{ . }}{{ else }}Dean Clatworthy{{ end }}{{ end }}</p>
+      <p class="eyebrow">{{ with .Params.eyebrow }}{{ . }}{{ else }}Dean Clatworthy{{ end }}</p>
       <h1>{{ .Title }}</h1>
-      {{ if eq .Section "post" }}
-      <div class="article-meta">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
-        <span>{{ .ReadingTime }} min read</span>
-      </div>
-      {{ else }}
-        {{ with .Params.description }}<p class="page-intro">{{ . }}</p>{{ end }}
-      {{ end }}
+      {{ with .Params.description }}<p class="page-intro">{{ . }}</p>{{ end }}
     </div>
   </header>
 
   {{ if isset .Params "image" }}
-    {{ partial "article-hero.html" . }}
+    {{ partial "article-hero.html" (dict "page" .) }}
   {{ end }}
 
-  <div class="prose{{ if eq .Section "post" }} article-prose{{ end }}">
+  <div class="prose">
     {{ .Content }}
   </div>
-
-  {{ if eq .Section "post" }}
-    {{ $related := .Site.RegularPages.Related . | first 3 }}
-    {{ with $related }}
-    <aside class="related-posts" aria-labelledby="related-title">
-      <h2 id="related-title">Continue reading</h2>
-      <ul>
-        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></li>{{ end }}
-      </ul>
-    </aside>
-    {{ end }}
-  {{ end }}
 </article>
+{{ end }}
 {{ end }}
