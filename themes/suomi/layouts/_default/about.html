@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="about-page page-width">
+  <header class="about-heading">
+    <img class="about-portrait" src="{{ "img/me_450.jpg" | relURL }}"
+      srcset="{{ "img/me_225.jpg" | relURL }} 225w, {{ "img/me_300.jpg" | relURL }} 300w, {{ "img/me_450.jpg" | relURL }} 450w"
+      sizes="(max-width: 600px) 92px, 144px"
+      width="450" height="450" alt="Dean Clatworthy" decoding="async">
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p class="about-intro">{{ .Description }}</p>
+    </div>
+    {{ partial "about-landscape.html" . }}
+  </header>
+  <div class="about-story">{{ .Content }}</div>
+</article>
+{{ end }}
