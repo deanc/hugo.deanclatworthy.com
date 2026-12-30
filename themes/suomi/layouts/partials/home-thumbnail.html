@@ -1,0 +1,17 @@
+{{- $image := .Params.image -}}
+{{- if reflect.IsSlice $image }}{{ $image = index $image 0 }}{{ end -}}
+{{- $path := strings.TrimPrefix "/" (default "" $image) -}}
+{{- $master := printf "image-sources/%s.png" (strings.TrimSuffix (path.Ext $path) $path) -}}
+{{- with and $path (or (resources.Get $master) (resources.Get $path)) }}
+{{- $source := . -}}
+<picture class="home-thumbnail">
+  {{- range $format := slice "avif" "webp" }}
+  {{- $small := $source.Fill (printf "88x68 %s q78" $format) }}
+  {{- $large := $source.Fill (printf "176x136 %s q78" $format) }}
+  <source type="image/{{ $format }}" srcset="{{ $small.RelPermalink }}, {{ $large.RelPermalink }} 2x">
+  {{- end }}
+  <img src="{{ $image | relURL }}" width="88" height="68" loading="lazy" decoding="async" alt="">
+</picture>
+{{- else }}
+  {{ partial "home-icon.html" "writing" }}
+{{- end }}

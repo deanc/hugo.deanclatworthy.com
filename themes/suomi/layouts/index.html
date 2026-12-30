@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="en" data-season="{{ $currentSeason }}">
 {{ partial "site-head.html" . }}
-<body>
+<body id="top">
   {{ partial "site-header.html" . }}
 
   <main id="content">
@@ -77,72 +77,81 @@
     <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
     {{- end }}
 
-    <section class="home-about page-width" aria-labelledby="about-title">
-      <p class="section-label">About me</p>
-      <div>
-        <h2 id="about-title">A pragmatic builder with a long view.</h2>
-        <div>
-          <p>I&rsquo;m Dean, a software architect and engineer based in Helsinki. I turn complicated ideas into dependable systems, with equal care for the people using them and the teams maintaining them.</p>
-          <a href="{{ "about.html" | relURL }}">More about me <span aria-hidden="true">→</span></a>
+    {{- $arrow := partial "link-arrow.html" . }}
+    <div class="home-content page-width">
+      <section class="home-about" aria-labelledby="about-title">
+        <img class="home-portrait" src="{{ "img/dean-clatworthy.jpg" | relURL }}" width="128" height="128" alt="Dean Clatworthy" decoding="async">
+        <h2 id="about-title">Hi, I&rsquo;m Dean.</h2>
+        <p>I&rsquo;m a software architect and engineer based in Helsinki. I grew up in England and I&rsquo;ve been building things for the web for over 20 years.</p>
+        <div class="home-about-links">
+          <a class="home-link" href="{{ "about.html" | relURL }}">More about me {{ $arrow }}</a>
+          <a class="home-link" href="{{ "skills.html" | relURL }}">Skills &amp; experience {{ $arrow }}</a>
         </div>
-      </div>
-    </section>
+        {{ partial "helsinki.html" . }}
+      </section>
 
-    <section class="content-grid page-width">
-      <div id="work" class="link-list">
-        <h2>Selected work</h2>
-        {{- range first 3 (where hugo.Data.portfolio.items "visible" true) }}
-        <a href="{{ "portfolio.html" | relURL }}#project-{{ .id }}">
-          <span>{{ replace .title " (Part 2)" "" }}</span><span aria-hidden="true">→</span>
+      <div class="home-columns">
+        <section id="work" class="home-list" aria-labelledby="work-title">
+          <h2 id="work-title">Selected work</h2>
+          <ul role="list">
+            {{- range first 3 (where hugo.Data.portfolio.items "visible" true) }}
+            {{- $parts := split (replace .title " (Part 2)" "") ": " }}
+            <li>
+              <a class="home-entry" href="{{ "portfolio.html" | relURL }}#project-{{ .id }}">
+                {{ partial "home-icon.html" .id }}
+                <span>
+                  <strong>{{ if gt (len $parts) 1 }}{{ delimit (after 1 $parts) ": " }}{{ else }}{{ .title }}{{ end }}</strong>
+                  <small>{{ if gt (len $parts) 1 }}{{ index $parts 0 }} · {{ end }}{{ with .agency }}{{ . }} · {{ end }}{{ .year }}</small>
+                </span>
+              </a>
+            </li>
+            {{- end }}
+          </ul>
+          <a class="home-link" href="{{ "portfolio.html" | relURL }}">View all work {{ $arrow }}</a>
+        </section>
+
+        <section id="writing" class="home-list" aria-labelledby="writing-title">
+          <h2 id="writing-title">Recent writing</h2>
+          <ul role="list">
+            {{- $posts := where site.RegularPages.ByDate.Reverse "Section" "post" }}
+            {{- $visiblePosts := cond hugo.IsDevelopment $posts (where $posts "Draft" false) }}
+            {{- range first 3 $visiblePosts }}
+            <li>
+              <a class="home-entry" href="{{ .RelPermalink }}">
+                {{ partial "home-thumbnail.html" . }}
+                <span>
+                  <strong>{{ .Title }}</strong>
+                  <small><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time> · {{ .ReadingTime }} min read{{ if .Draft }} <span class="unpublished-label">Unpublished</span>{{ end }}</small>
+                </span>
+              </a>
+            </li>
+            {{- end }}
+          </ul>
+          <a class="home-link" href="{{ "archive.html" | relURL }}">View all writing {{ $arrow }}</a>
+        </section>
+      </div>
+
+      <div class="home-projects">
+        {{- with site.GetPage "/software/sharepilot" }}
+        <a class="home-project" href="{{ .RelPermalink }}">
+          {{ partial "software-image.html" (dict "src" .Params.icon "alt" "" "sizes" "72px") }}
+          <div>
+            <h2>{{ .Title }} for Mac</h2>
+            <p>I built SharePilot to reconnect your network drives when your Mac wakes up or changes networks.</p>
+            <span class="home-link">Explore SharePilot {{ $arrow }}</span>
+          </div>
         </a>
         {{- end }}
-        <a class="section-all-link" href="{{ "portfolio.html" | relURL }}">
-          <strong>View all work</strong><span aria-hidden="true">→</span>
+        <a class="home-project" href="{{ site.Params.Social.Github }}">
+          {{ partial "home-icon.html" "code" }}
+          <div>
+            <h2>Open source</h2>
+            <p>You&rsquo;ll find the tools, scripts and experiments I&rsquo;ve shared over the years on GitHub.</p>
+            <span class="home-link">Visit my GitHub profile {{ $arrow }}</span>
+          </div>
         </a>
       </div>
-
-      <div id="writing" class="link-list">
-        <h2>Writing</h2>
-        {{- $posts := where site.RegularPages.ByDate.Reverse "Section" "post" }}
-        {{- $visiblePosts := cond hugo.IsDevelopment $posts (where $posts "Draft" false) }}
-        {{- range first 3 $visiblePosts }}
-        <a href="{{ .RelPermalink }}">
-          <span class="post-title">{{ .Title }}{{ if .Draft }} <span class="unpublished-label">Unpublished</span>{{ end }}</span><span aria-hidden="true">→</span>
-        </a>
-        {{- end }}
-        <a class="section-all-link" href="{{ "archive.html" | relURL }}">
-          <strong>Read more writing</strong><span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="home-software page-width" aria-labelledby="software-title">
-      <p class="section-label">Independent software</p>
-      <div class="home-software-content">
-        <div><h2 id="software-title">Small apps. Less hassle.</h2><p>My own apps for everyday tasks, starting with SharePilot for Mac. A little less reconnecting. A little more getting on with it.</p><a href="{{ "/software/" | relURL }}">Explore my software <span aria-hidden="true">→</span></a></div>
-        <a class="home-software-app" href="{{ "/software/sharepilot/" | relURL }}">{{ partial "software-image.html" (dict "src" "/img/software/sharepilot/icon.jpg" "alt" "" "sizes" "80px") }}<span><strong>SharePilot</strong><small>Your network drives, connected.</small><small>For Mac · Available now <span aria-hidden="true">↗</span></small></span></a>
-      </div>
-    </section>
-
-    <section class="open-source page-width" aria-labelledby="open-source-title">
-      <p class="section-label">Open source</p>
-      <div class="open-source-content">
-        <h2 id="open-source-title">Tools built to be shared.</h2>
-        <div>
-          <p>I&rsquo;ve open-sourced tools, scripts and experiments over the years&mdash;practical work intended to help other developers solve problems a little faster.</p>
-          <a href="https://github.com/deanc" rel="noopener" target="_blank">Explore my work on GitHub <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <a class="skills page-width" href="{{ "skills.html" | relURL }}" aria-label="Explore my skills and experience">
-      <span class="skills-intro"><small>Skills &amp; experience</small>See how I work</span>
-      <span>AWS</span>
-      <span>TypeScript</span>
-      <span>Node.js</span>
-      <span>Architecture</span>
-      <span class="skills-arrow" aria-hidden="true">→</span>
-    </a>
+    </div>
   </main>
 
   {{ partial "site-footer.html" . }}

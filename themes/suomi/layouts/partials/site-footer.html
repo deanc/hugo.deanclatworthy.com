@@ -1,17 +1,36 @@
-<footer class="site-footer page-width">
-  <div class="identity">
-    <img src="{{ "img/dean-clatworthy.jpg" | relURL }}" width="76" height="76" alt="Dean Clatworthy" loading="lazy" decoding="async">
-    <p><strong>Dean Clatworthy</strong><br>Helsinki, Finland<br><a href="{{ "contact.html" | relURL }}" data-contact-cta>Start a conversation</a></p>
+<footer class="site-footer">
+  <div class="page-width">
+    <div class="footer-main">
+      <div class="footer-contact">
+        <svg viewBox="0 0 64 36" width="64" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 27h62M9 27v-5H3l6-9H6l6-10 6 10h-3l6 9h-6v5m10 0v-4h-3l4-7h-2l4-7 4 7h-2l4 7h-4v4M39 22h12m4 0h4m-13-4h8M11 31h13m5 0h9m5 0h12m-32 4h8"/>
+          <circle class="footer-sun" cx="48" cy="8" r="6"/>
+          <path class="footer-moon" d="M47 2a7 7 0 1 0 8 9 9 9 0 0 1-8-9Z"/>
+        </svg>
+        <h2>Thanks for stopping by.</h2>
+        <a href="{{ "contact.html" | relURL }}" data-contact-cta>Get in touch {{ partial "link-arrow.html" . }}</a>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h3>Explore</h3>
+        <a href="{{ "portfolio.html" | relURL }}">Work</a>
+        <a href="{{ "/software/" | relURL }}">Software</a>
+        <a href="{{ "archive.html" | relURL }}">Writing</a>
+        <a href="{{ "skills.html" | relURL }}">Skills</a>
+        <a href="{{ "about.html" | relURL }}">About</a>
+        <a href="{{ "contact.html" | relURL }}">Contact</a>
+      </nav>
+      <nav aria-label="Profiles and feed">
+        <h3>Elsewhere</h3>
+        <a href="{{ site.Params.Social.Github }}">GitHub</a>
+        <a href="{{ site.Params.Social.Linkedin }}">LinkedIn</a>
+        <a href="{{ site.Params.Social.Twitter }}">X</a>
+        <a href="{{ "index.xml" | relURL }}">RSS feed</a>
+      </nav>
+    </div>
+    <div class="footer-end">
+      <small>© {{ now.Year }} {{ site.Params.Author.Name }} <span>· {{ site.Params.Author.Location }}</span></small>
+      <a href="#top">Back to top {{ partial "link-arrow.html" . }}</a>
+    </div>
   </div>
-  <nav aria-label="Footer navigation">
-    <a href="{{ "portfolio.html" | relURL }}">Work</a>
-    <a href="{{ "/software/" | relURL }}">Software</a>
-    <a href="{{ "archive.html" | relURL }}">Writing</a>
-    <a href="{{ "skills.html" | relURL }}">Skills</a>
-    <a href="{{ "about.html" | relURL }}">About</a>
-    <a href="{{ "contact.html" | relURL }}">Contact</a>
-    <a href="https://www.linkedin.com/in/deanclatworthy/" rel="noopener" target="_blank">LinkedIn</a>
-    <a href="https://x.com/deanclatworthy" rel="noopener" target="_blank">X</a>
-  </nav>
 </footer>
 {{ partial "google-analytics.html" . }}

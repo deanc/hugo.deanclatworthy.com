@@ -17,17 +17,21 @@
       }
 
       if (document.documentElement.hasAttribute("data-season")) {
+        const seasons = ["winter", "spring", "summer", "autumn"];
         try {
           const preference = JSON.parse(localStorage.getItem("suomi-season"));
-          const seasons = ["winter", "spring", "summer", "autumn"];
           if (seasons.includes(preference?.season) && preference.expiresAt > Date.now()) {
             document.documentElement.dataset.season = preference.season;
-          } else {
-            localStorage.removeItem("suomi-season");
+            return;
           }
-        } catch (_) {
-          try { localStorage.removeItem("suomi-season"); } catch (_) {}
-        }
+        } catch (_) {}
+        try { localStorage.removeItem("suomi-season"); } catch (_) {}
+
+        // A static page may have been built in a previous season.
+        const month = Number(new Intl.DateTimeFormat("en", {
+          timeZone: "Europe/Helsinki", month: "numeric"
+        }).format(new Date()));
+        document.documentElement.dataset.season = seasons[Math.floor((month % 12) / 3)];
       }
     })();
   </script>
@@ -126,7 +130,7 @@
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}
   {{- if .IsHome }}
-    {{- with resources.Get "css/hero.css" | minify | fingerprint }}
+    {{- with slice (resources.Get "css/hero.css") (resources.Get "css/home-content.css") | resources.Concat "css/homepage.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
     {{- end }}
   {{- else }}
