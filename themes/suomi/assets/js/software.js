@@ -1,3 +1,35 @@
+const viewer = document.querySelector(".product-viewer");
+if (viewer) {
+  const image = viewer.querySelector("img");
+  const viewport = image.parentElement;
+  const zoom = viewer.querySelector("[data-zoom]");
+
+  function setZoom(enlarged, x = 0.5, y = 0.5) {
+    viewer.classList.toggle("is-zoomed", enlarged);
+    zoom.title = enlarged ? "Fit to screen" : "Zoom in";
+    zoom.setAttribute("aria-label", zoom.title);
+    if (enlarged) {
+      // Centre the part of the screenshot the visitor selected.
+      viewport.scrollLeft = x * image.width - viewport.clientWidth / 2;
+      viewport.scrollTop = y * image.height - viewport.clientHeight / 2;
+    }
+  }
+
+  zoom.addEventListener("click", () => setZoom(!viewer.classList.contains("is-zoomed")));
+  image.addEventListener("click", event => {
+    setZoom(!viewer.classList.contains("is-zoomed"), event.offsetX / image.width, event.offsetY / image.height);
+  });
+  viewer.addEventListener("close", () => setZoom(false));
+}
+
+// Offer first-launch help without interrupting the direct download.
+const installHelp = document.querySelector("[data-install-help]");
+if (installHelp) {
+  document.querySelector(".product-actions a.primary-action")?.addEventListener("click", () => {
+    installHelp.hidden = false;
+  }, { once: true });
+}
+
 document.querySelectorAll("[data-preview-dialog]").forEach((button) => {
   const dialog = document.getElementById(button.dataset.previewDialog);
   if (!dialog) return;

@@ -5,25 +5,29 @@
   <section class="product-hero" aria-labelledby="product-title">
     <header>
       <div class="product-brand">
-        {{ partial "software-image.html" (dict "src" .Params.icon "alt" "" "class" "app-icon" "sizes" "56px") }}
-        <p><strong>{{ .Title }}</strong> {{ .Params.platform }}</p>
+        {{ partial "software-image.html" (dict "src" .Params.icon "alt" "" "class" "app-icon" "sizes" "44px") }}
+        <strong>{{ .Title }}</strong>
+        <span>{{ .Params.platform }}</span>
       </div>
       <h1 id="product-title">{{ .Params.tagline }}</h1>
       <p class="product-lede">{{ .Params.hero_summary | default .Params.summary }}</p>
       <div class="product-actions">
         {{ partial "product-download.html" . }}
-        <a href="#availability">Pricing {{ partial "link-arrow.html" . }}</a>
-      </div>
-      {{ if .Params.trial_no_card }}<p class="product-note">No account or credit card needed.</p>{{ end }}
-      <div class="product-requirements">
-        <a href="#installation">Installation &amp; macOS approval</a>
-        {{ with .Params.changelog_url }}<a href="{{ . | relURL }}">Changelog</a>{{ end }}
-        <a href="#faq">FAQ</a>
+        <p class="product-note">
+          {{ if .Params.trial_no_card }}No credit card needed.{{ end }}
+          <a href="#availability">View pricing</a>
+        </p>
+        {{ if .Params.download_url }}
+        <div role="status">
+          <p class="product-note" data-install-help hidden>macOS may require approval on first launch. <a href="#installation">Installation guide</a></p>
+        </div>
+        {{ end }}
       </div>
     </header>
     <figure>
-      <a class="product-screen product-desktop" href="{{ .Params.image | relURL }}" target="_blank" rel="noopener" aria-label="View full-size SharePilot screenshot (opens in a new tab)">
-        {{ $sizes := "(max-width: 760px) calc(84vw - 27px), (max-width: 980px) calc(40vw - 22px), (max-width: 1134px) calc(44vw - 24px), 472px" }}
+      <a class="product-screen product-desktop" href="{{ .Params.image | relURL }}" data-image-dialog-trigger
+         aria-haspopup="dialog" aria-controls="product-viewer" aria-label="Enlarge SharePilot screenshot">
+        {{ $sizes := "(max-width: 760px) min(100vw - 64px, 520px), min(65vw, clamp(480px, 76svh, 620px))" }}
         {{ partial "software-image.html" (dict "src" .Params.image "alt" .Params.image_alt "sizes" $sizes "widths" $screenWidths "eager" true) }}
         <span>{{ partial "software-icon.html" "zoom" }}</span>
       </a>
@@ -84,7 +88,8 @@
       <p>Choose how each share mounts, where it appears and when it disconnects. The settings stay close to the thing they control.</p>
       <figure>
         {{ $settings := "/img/software/sharepilot/settings.jpg" }}
-        <a class="product-screen" href="{{ $settings | relURL }}" target="_blank" rel="noopener" aria-label="View full-size SharePilot settings (opens in a new tab)">
+        <a class="product-screen" href="{{ $settings | relURL }}" data-image-dialog-trigger
+           aria-haspopup="dialog" aria-controls="product-viewer" aria-label="Enlarge SharePilot settings">
           {{ partial "software-image.html" (dict "src" $settings "alt" "SharePilot settings for the example Studio files share, showing connection, guest access, read-only and Finder options." "sizes" "(max-width: 760px) calc(100vw - 32px), (max-width: 1134px) calc(46vw - 25px), 500px" "widths" $screenWidths) }}
           <span>{{ partial "software-icon.html" "zoom" }}</span>
         </a>
@@ -126,6 +131,7 @@
       {{ with .Params.privacy_url }}<a href="{{ . | relURL }}">Privacy policy</a>{{ end }}
       {{ with .Params.terms_url }}<a href="{{ . | relURL }}">Terms of use</a>{{ end }}
       {{ with .Params.refund_url }}<a href="{{ . | relURL }}">Refund policy</a>{{ end }}
+      <a href="#faq">FAQ</a>
       <a href="{{ .Params.cta_url | relURL }}" data-contact-cta>Contact support</a>
     </div>
   </section>
@@ -177,4 +183,16 @@
   </dialog>
   {{ end }}
 </article>
+<dialog id="product-viewer" class="product-viewer" data-image-dialog aria-label="SharePilot screenshot">
+  <form method="dialog">
+    <button type="button" data-zoom aria-label="Zoom in" title="Zoom in">{{ partial "software-icon.html" "zoom" }}</button>
+    <button type="submit" aria-label="Close preview" title="Close preview (Esc)" autofocus>{{ partial "software-icon.html" "close" }}</button>
+  </form>
+  <div tabindex="0" role="region" aria-label="Screenshot">
+    <img alt="">
+  </div>
+</dialog>
+{{ with resources.Get "js/image-dialog.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
 {{ end }}

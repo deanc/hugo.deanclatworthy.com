@@ -10,6 +10,8 @@
 {{ else if eq . "privacy" }}
   <path d="M16 3q5 4 11 4v7q0 9-11 15Q5 23 5 14V7q6 0 11-4Z"/><path d="m11 15 4 4 6-7"/>
 {{ else if eq . "zoom" }}
-  <circle cx="14" cy="14" r="10"/><path d="M21 21l7 7M9 14h10m-5-5v10" stroke-width="2.2"/>
+  <circle cx="14" cy="14" r="10"/><path d="M21 21l7 7M9 14h10"/><path class="zoom-plus" d="M14 9v10"/>
+{{ else if eq . "close" }}
+  <path d="M7 7l18 18M25 7 7 25"/>
 {{ end }}
 </svg>

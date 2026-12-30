@@ -19,9 +19,11 @@ if (dialog && dialogImage && typeof dialog.showModal === "function") {
   });
 
   dialog.addEventListener("close", () => {
+    // A second preview can open before the previous close event arrives.
+    if (dialog.open) return;
     dialogImage.removeAttribute("src");
     dialogImage.alt = "";
-    dialogTrigger?.focus();
+    dialogTrigger?.focus({ preventScroll: true });
     dialogTrigger = undefined;
   });
 }
