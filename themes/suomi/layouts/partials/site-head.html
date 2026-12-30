@@ -134,7 +134,11 @@
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
     {{- end }}
   {{- else }}
-    {{- with resources.Get "css/inner.css" | minify | fingerprint }}
+    {{- $inner := resources.Get "css/inner.css" }}
+    {{- if eq .Layout "portfolio" }}
+      {{- $inner = slice $inner (resources.Get "css/portfolio.css") | resources.Concat "css/work.css" }}
+    {{- end }}
+    {{- with $inner | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
     {{- end }}
   {{- end }}

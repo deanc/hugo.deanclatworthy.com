@@ -1,68 +1,68 @@
 {{ define "main" }}
 <article class="portfolio-page page-width">
-  <header class="page-heading">
-    <p class="eyebrow">Selected work</p>
-    <h1>{{ .Title }}</h1>
-    <div class="page-intro prose">{{ .Content }}</div>
-    {{ with .Params.current_role }}
-    <aside class="current-role" aria-label="Current role">
-      <strong>Current role</strong>
-      <p>I&rsquo;m currently working at {{ with .company_url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ end }}{{ .company }}{{ with .company_url }}</a>{{ end }} as a {{ .position }}.</p>
-    </aside>
-    {{ end }}
+  <header class="portfolio-heading">
+    <div>
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+      {{ with .Params.current_role }}
+      <p class="portfolio-role">I&rsquo;m a {{ .position }} at {{ with .company_url }}<a href="{{ . }}">{{ end }}{{ .company }}{{ if .company_url }}</a>{{ end }}.</p>
+      {{ end }}
+    </div>
+    {{ partial "portfolio-desk.html" . }}
   </header>
+
+  <div class="project-tools" hidden>
+    <div role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All work</button>
+      <button type="button" data-filter="platform" aria-pressed="false">Platforms &amp; apps</button>
+      <button type="button" data-filter="campaign" aria-pressed="false">Campaigns</button>
+      <button type="button" data-filter="awards" aria-pressed="false">Awards</button>
+    </div>
+    <span role="status"></span>
+    <button type="button" data-expand>Expand all</button>
+  </div>
 
   <div class="project-list">
     {{ $agencyLinks := dict "hasan & partners" "https://hasanpartners.fi" "Asteroid" "https://asteroid.fi" "Wunderdog" "https://wunderdog.fi" "Kallan" "https://kallan.co" }}
     {{ range hugo.Data.portfolio.items }}
       {{ $showDraft := and hugo.IsDevelopment .draft }}
       {{ if or .visible $showDraft }}
-      <section class="project{{ if $showDraft }} project-draft{{ end }}" id="project-{{ .id }}">
-        <div class="project-heading">
-          {{ if $showDraft }}<span class="project-draft-label">Draft preview</span>{{ end }}
-          <h2>{{ .title }}</h2>
-          {{ if or .agency .year .client }}
-          <div class="project-details">
-            {{ if or .agency .year }}
-            <p class="project-meta">
-              {{ with .agency }}
-                {{ $agency := . }}
-                <span>
-                  {{ if eq . "hasan & partners / TBD" }}
-                    <a href="https://hasanpartners.fi" target="_blank" rel="noopener noreferrer">hasan &amp; partners</a> / TBD
-                  {{ else }}
-                    {{ $agencyURL := index $agencyLinks $agency }}
-                    {{ if $agencyURL }}<a href="{{ $agencyURL }}" target="_blank" rel="noopener noreferrer">{{ $agency }}</a>{{ else }}{{ $agency }}{{ end }}
-                  {{ end }}
-                </span>
-              {{ end }}
-              {{ with .year }}<time datetime="{{ . }}">{{ . }}</time>{{ end }}
-            </p>
-            {{ end }}
+      {{ $parts := split .title ": " }}
+      <details class="project" id="project-{{ .id }}" data-category="{{ .category }}"{{ if .awards }} data-awards{{ end }}>
+        <summary>
+          <span class="project-mark">
             {{ with .client }}
-              {{ $client := . }}
-              {{ with $client.logo }}
-              <div class="project-client" aria-label="Client: {{ $client.name }}">
-                <picture>
-                  <source type="image/avif" srcset="{{ . }}.avif">
-                  <source type="image/webp" srcset="{{ . }}.webp">
-                  <img
-                    class="project-client-logo"
-                    src="{{ . }}.png"
-                    width="{{ $client.logo_width | default 160 }}"
-                    height="{{ $client.logo_height | default 160 }}"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </picture>
-              </div>
-              {{ end }}
+              <picture>
+                <source type="image/avif" srcset="{{ .logo }}.avif">
+                <source type="image/webp" srcset="{{ .logo }}.webp">
+                <img src="{{ .logo }}.png" width="{{ .logo_width }}" height="{{ .logo_height }}" alt="" loading="lazy" decoding="async">
+              </picture>
+            {{ else }}
+              {{ partial "home-icon.html" .id }}
             {{ end }}
-          </div>
-          {{ end }}
-        </div>
+          </span>
+          <span class="project-meta">
+            {{ if $showDraft }}<strong>Draft preview · </strong>{{ end }}
+            {{ if gt (len $parts) 1 }}{{ index $parts 0 }}{{ end }}
+            {{ with .year }}<time datetime="{{ . }}">{{ . }}</time>{{ end }}
+            {{ with .awards }}<span class="award-mark"><span aria-hidden="true">★</span><span class="visually-hidden">Awards and recognition</span></span>{{ end }}
+          </span>
+          <span class="project-title" role="heading" aria-level="2">{{ if gt (len $parts) 1 }}{{ delimit (after 1 $parts) ": " }}{{ else }}{{ .title }}{{ end }}</span>
+          {{ with .summary }}<span class="project-summary">{{ . }}</span>{{ end }}
+          <span class="project-toggle" aria-hidden="true"></span>
+        </summary>
         <div class="project-body">
+          {{ with .agency }}
+          <p class="project-agency">
+            With
+            {{ if eq . "hasan & partners / TBD" }}
+              <a href="https://hasanpartners.fi">hasan &amp; partners</a> / TBD
+            {{ else }}
+              {{ $agency := . }}
+              {{ with index $agencyLinks . }}<a href="{{ . }}">{{ $agency }}</a>{{ else }}{{ . }}{{ end }}
+            {{ end }}
+          </p>
+          {{ end }}
           <div class="prose">{{ .description | markdownify }}</div>
           {{ with .technologies }}
           <ul class="technology-list" aria-label="Technologies used">
@@ -71,12 +71,12 @@
           {{ end }}
           {{ with .awards }}
           <div class="project-awards">
-            <strong>Project awards</strong>
+            <strong>Awards and recognition</strong>
             <ul>
               {{ range $award := . }}
               <li>
                 {{ with $award.url }}
-                <a href="{{ . }}" rel="noopener" target="_blank"><span aria-hidden="true">★</span>{{ $award.name }}<span aria-hidden="true">↗</span></a>
+                <a href="{{ . }}" rel="noopener" target="_blank"><span aria-hidden="true">★</span><span>{{ $award.name }}</span><span aria-hidden="true">↗</span></a>
                 {{ else }}
                 <span class="award-label"><span aria-hidden="true">★</span>{{ $award.name }}</span>
                 {{ end }}
@@ -102,7 +102,7 @@
                   class="video-preview"
                   src="{{ $previewLarge.RelPermalink }}"
                   srcset="{{ $previewSmall.RelPermalink }} 480w, {{ $previewLarge.RelPermalink }} 800w"
-                  sizes="(max-width: 720px) calc(100vw - 32px), 690px"
+                  sizes="(max-width: 680px) calc(100vw - 32px), 760px"
                   width="{{ .Width }}"
                   height="{{ .Height }}"
                   alt=""
@@ -138,12 +138,12 @@
                   <source
                     type="image/avif"
                     srcset="{{ $smallAvif.RelPermalink }} 240w, {{ $largeAvif.RelPermalink }} 400w"
-                    sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 760px) calc((100vw - 42px) / 2), 224px"
+                    sizes="(max-width: 800px) 46vw, 247px"
                   >
                   <img
                     src="{{ $largeWebp.RelPermalink }}"
                     srcset="{{ $smallWebp.RelPermalink }} 240w, {{ $largeWebp.RelPermalink }} 400w"
-                    sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 760px) calc((100vw - 42px) / 2), 224px"
+                    sizes="(max-width: 800px) 46vw, 247px"
                     width="{{ .Width }}"
                     height="{{ .Height }}"
                     alt="{{ $projectTitle }} screenshot {{ add $index 1 }}"
@@ -157,32 +157,20 @@
           </div>
           {{ end }}
         </div>
-      </section>
+      </details>
       {{ end }}
     {{ end }}
   </div>
 
-  <section class="portfolio-linkedin" aria-labelledby="portfolio-linkedin-title">
-    <div>
-      <p class="eyebrow">LinkedIn</p>
-      <h2 id="portfolio-linkedin-title">Let&rsquo;s stay connected.</h2>
-    </div>
-    <div>
-      <p>Follow what I&rsquo;m working on, keep in touch or start a conversation with me on LinkedIn.</p>
-      <a class="primary-action" href="https://www.linkedin.com/in/deanclatworthy/" rel="noopener" target="_blank">
-        Connect on LinkedIn <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </section>
-
   <details class="other-projects">
-    <summary>Earlier projects</summary>
+    <summary>Earlier projects <span class="project-toggle" aria-hidden="true"></span></summary>
     <ul>
       {{ range hugo.Data.portfolio_other.items }}
       <li{{ with .id }} id="project-{{ . }}"{{ end }}><strong>{{ .title }}</strong> — {{ .description }}</li>
       {{ end }}
     </ul>
   </details>
+  <a class="portfolio-profile" href="{{ site.Params.Social.Linkedin }}">Find me on LinkedIn {{ partial "link-arrow.html" . }}</a>
 </article>
 
 <dialog
@@ -197,6 +185,9 @@
   <img alt="">
 </dialog>
 
+{{ with resources.Get "js/portfolio.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
 {{ with resources.Get "js/video-embed.js" | minify | fingerprint }}
 <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
 {{ end }}

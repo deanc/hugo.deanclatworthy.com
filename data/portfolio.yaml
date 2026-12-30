@@ -1,6 +1,8 @@
 items:
   - id: asteroid_healthcare_notifications
     title: "Healthcare: Global notifications platform"
+    category: platform
+    summary: "I helped migrate a healthcare messaging service to Kafka. It sends hundreds of thousands of messages a day."
     agency: Asteroid
     year: 2025
     description: >
@@ -12,6 +14,8 @@ items:
     visible: true
   - id: asteroid_pet_store_modernisation
     title: "E-commerce: Pet store platform modernisation"
+    category: platform
+    summary: "I led the team moving an online pet store to AWS, starting with checkout and payments."
     agency: Asteroid
     year: 2022
     description: >
@@ -24,6 +28,8 @@ items:
     visible: true
   - id: wunderdog_airline_payments
     title: "Airline: E-commerce payments platform"
+    category: platform
+    summary: "I worked on the checkout and payment services behind Finland’s largest e-commerce platform."
     agency: Wunderdog
     year: 2020
     description: >
@@ -34,6 +40,8 @@ items:
     visible: true
   - id: wunderdog_genetics_ordering
     title: "Healthcare: Genetics ordering platform"
+    category: platform
+    summary: "I added features to the application doctors and geneticists use to order tests."
     agency: Wunderdog
     year: 2020
     description: >
@@ -44,6 +52,8 @@ items:
     visible: true
   - id: wunderdog_healthcare_modernisation
     title: "Healthcare: Application modernisation and ICD-10"
+    category: platform
+    summary: "I helped rebuild a healthcare application and implemented a database of medical codes."
     agency: Wunderdog
     year: 2019
     description: >
@@ -54,6 +64,8 @@ items:
     visible: true
   - id: kallan_automotive_prototype
     title: "Volkswagen: Prototype in-car experience"
+    category: platform
+    summary: "I helped build a working prototype for an adaptive in-car display."
     client:
       name: Volkswagen
       logo: /img/work/logos/volkswagen
@@ -69,6 +81,8 @@ items:
     visible: true
   - id: becauseofyou
     title: "AdCouncil: BecauseOfYou"
+    category: campaign
+    summary: "I built the website for an anti-bullying campaign with the team at TBD in San Francisco."
     client:
       name: Ad Council
       logo: /img/work/logos/ad-council
@@ -84,6 +98,8 @@ items:
     visible: true
   - id: sheboard
     title: "Plan Finland: Sheboard"
+    category: campaign
+    summary: "I built the campaign site for a keyboard that challenges how we talk about girls."
     client:
       name: Plan International
       logo: /img/work/logos/plan-international
@@ -102,6 +118,8 @@ items:
     visible: true
   - id: kone_machine_conversations_part_2
     title: "KONE: Machine Conversations (Part 2)"
+    category: campaign
+    summary: "We gave an escalator a voice on Twitter and filmed a ride in 360 degrees."
     client:
       name: KONE
       logo: /img/work/logos/kone
@@ -121,6 +139,8 @@ items:
     visible: true
   - id: kone_machine_conversations_part_1
     title: "KONE: Machine Conversations (Part 1)"
+    category: campaign
+    summary: "We turned live sensor data into conversations between lifts and their maintenance service."
     client:
       name: KONE
       logo: /img/work/logos/kone
@@ -160,6 +180,8 @@ items:
     visible: true
   - id: valio_suksi_ladulle
     title: "Valio: Suksi Ladulle"
+    category: campaign
+    summary: "We mapped outdoor shelters for families to visit during a winter prize hunt."
     client:
       name: Valio
       logo: /img/work/logos/valio
@@ -175,6 +197,8 @@ items:
     visible: true
   - id: fazer_chocolate_hunt
     title: "Fazer: Chocolate Hunt"
+    category: campaign
+    summary: "We created a treasure hunt with free chocolate to collect at a café in Helsinki."
     client:
       name: Fazer
       logo: /img/work/logos/fazer
@@ -189,6 +213,8 @@ items:
     visible: true
   - id: takeda_panamol_popeli
     title: "Takeda: Panamol Pöpeli"
+    category: campaign
+    summary: "A memory game for the web, built with React."
     client:
       name: Takeda
       logo: /img/work/logos/takeda
@@ -201,6 +227,8 @@ items:
     visible: true
   - id: tallinksilja_complaint_booth
     title: "TallinkSilja: Complaint Booth + Banner"
+    category: campaign
+    summary: "We turned an old phone box into a place to vent and possibly win a cruise."
     client:
       name: Tallink Silja
       logo: /img/work/logos/tallink-silja
@@ -227,6 +255,8 @@ items:
     visible: true
   - id: metsa_plan_b
     title: "Metsä: Plan B"
+    category: campaign
+    summary: "I built a site exploring what famous buildings might look like in wood."
     client:
       name: Metsä Group
       logo: /img/work/logos/metsa-group
@@ -251,6 +281,8 @@ items:
     visible: true
   - id: hasan_eurobest
     title: "hasan & partners: Eurobest booth"
+    category: campaign
+    summary: "I helped build beer taps that only worked when at least two phones were charging."
     agency: hasan & partners
     year: 2014
     description: >
@@ -272,6 +304,8 @@ items:
     visible: false
   - id: plan_sponsor_dreams
     title: "Plan: Sponsor of dreams installation"
+    category: campaign
+    summary: "I built an installation that put donors’ photos on screens around a shopping centre."
     client:
       name: Plan International
       logo: /img/work/logos/plan-international
@@ -288,6 +322,8 @@ items:
     visible: true
   - id: metsa_tree_online
     title: "Metsä: Tree Online"
+    category: campaign
+    summary: "An interactive video timeline and a space for Metsä employees to share their work."
     client:
       name: Metsä Group
       logo: /img/work/logos/metsa-group
@@ -318,6 +354,8 @@ items:
     visible: false
   - id: plan_girls_day_printer
     title: "Plan Finland: Girls Day Printer"
+    category: campaign
+    summary: "I built the website that helped print an 80,000-word report a few words at a time."
     client:
       name: Plan International
       logo: /img/work/logos/plan-international
@@ -354,6 +392,8 @@ items:
     visible: false
   - id: angrybirds_star_wars
     title: "Angry Birds: Star Wars"
+    category: campaign
+    summary: "I helped develop the concept and build the official website for Rovio’s game."
     client:
       name: Rovio
       logo: /img/work/logos/rovio
@@ -372,6 +412,8 @@ items:
     visible: true
   - id: iitala_store
     title: "Iittala: Online web store"
+    category: platform
+    summary: "I took Iittala’s online shop from wireframes to a responsive front end."
     client:
       name: Iittala
       logo: /img/work/logos/iittala

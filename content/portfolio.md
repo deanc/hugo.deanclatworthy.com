@@ -1,9 +1,9 @@
 ---
 date: "2015-10-14T14:10:32+03:00"
-lastmod: "2026-07-27"
-title: "Portfolio of Dean Clatworthy"
+lastmod: "2026-12-30"
+title: "Selected work"
 emoji: "💻"
-description: "See all my previous work, and projects."
+description: "A selection of my work over two decades, from healthcare systems and airline payments to interactive installations and campaigns for Finnish brands."
 current_role:
     company: "Asteroid"
     company_url: "https://asteroid.fi"
@@ -17,10 +17,4 @@ blackfriday:
 layout: portfolio
 ---
 
-I have been developing websites now for over twenty years and had the pleasure of working with some wonderful people
-over the course of my career so far. I have worked with small businesses & large corporations on their online presence
-and helped them become more successful as an online entity.
-
-<i class="fa fa-trophy" style="color: #ffcc33"></i> I have won numerous awards for my work and will try to highlight them below.
-
-Below are some of my most recent clients & projects.
+I’ve spent over 20 years building web applications, from online shops and campaign sites to healthcare and payment systems.
