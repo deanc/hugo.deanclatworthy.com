@@ -1,127 +1,92 @@
 ---
 date: "2015-10-14T14:10:32+03:00"
-lastmod: "2026-07-20"
-title: "My Skills"
-emoji: "🗂️"
-description: "Find out more about what skills I have, and what I can do for you or your business."
+lastmod: "2026-12-30"
+title: "Skills & experience"
+layout: skills
+description: "My experience with AWS, TypeScript, Node.js, PHP and databases, how I design web applications and what I’ve learnt leading engineering teams."
 menu:
   main:
     weight: 20
     identifier: "skills"
+certifications:
+  - name: AWS Certified Solutions Architect – Associate
+    url: https://www.credly.com/badges/92fb903a-4ae2-45d7-a1ee-c0203669f67a/public_url
+  - name: AWS Certified Cloud Practitioner
+    url: https://www.credly.com/badges/a03fa404-283d-469d-8d65-f74c7b970bfa/public_url
 ---
 
-On this page I'll detail my areas of expertise.
+I design and build web applications, from the code that runs in the browser to the services behind it. I work mainly with TypeScript, Node.js and AWS.
 
-## ☁️ Cloud
+## Cloud & AWS
 
-I am an [AWS Certified Solutions Architect - Associate](https://www.credly.com/badges/92fb903a-4ae2-45d7-a1ee-c0203669f67a/public_url) and [AWS Certified Cloud Practioner](https://www.credly.com/badges/a03fa404-283d-469d-8d65-f74c7b970bfa/public_url).
+I’ve built serverless applications on AWS using Lambda, Step Functions and EventBridge. One example is the checkout service I helped develop for an [airline payments platform](/portfolio.html#project-wunderdog_airline_payments).
 
-## 🤖 AI & agentic development
+## AI & agentic development
 
-I have hands-on experience using large language models (LLMs) through agent harnesses, with a comprehensive understanding
-of how to design and build effective, reusable agent skills and workflows.
+I use large language models through AI agents. For recurring tasks, I write reusable skills that give the agent the context it needs and the steps to follow.
 
-## 🗄️ Back-end
+## Back-end development
 
-#### Node.js
+### Node.js
 
-JavaScript is everywhere now — the back end included. I’ve built and shipped backend services in startup environments and on standalone projects using Node.js, and today everything I write is in TypeScript. It’s my default across the stack, bringing strong typing, clearer contracts, and long-term maintainability to every service I build.
+I’ve built and shipped Node.js services for start-ups and on standalone projects. TypeScript is my default across the stack. I use it to make the inputs and outputs of each service explicit.
 
-#### Serverless architecture
+### Serverless architecture
 
-I have extensive experience working with serverless architecture patterns, primarily in AWS. Step Functions, Lambda, EventBridge etc.
+I’ve used AWS Step Functions to coordinate checkout, payments and order processing. Each step in the workflow has a clear job, which makes it easier to follow what happens to an order.
 
-#### PHP
+### PHP
 
-I've over 20 years of experience using PHP. I took an early interest in the language when trying to
-modify forum software. Since then I've specialised in it, and built more websites than I can count
-with it. The PHP ecosystem has changed drastically in the last few years. Gone are the days of
-includes, magic quotes and addslashes and PHP now has a fantastic toolset to build modern, maintainable and quick web applications. We now have namespaces, dependency management and incredibly well built components
-that can be put together to quickly and efficiently build applications.
+I started writing PHP over 20 years ago because I wanted to modify some forum software. I’ve since built more websites with it than I can count. I particularly like working with [Symfony](https://symfony.com/), and I’ve also worked with [WordPress](https://wordpress.org/) and [Drupal](https://www.drupal.org/).
 
-I particularly like working with [Symfony](http://symfony.com/).
+### MySQL
 
-I've experience working with a few of the major CMS's such as [Wordpress](http://wordpress.org) &
-[Drupal](http://drupal.org).
+I’ve worked with MySQL for most of my career, including tables with hundreds of millions of rows. I’ve spent a lot of time optimising queries, choosing indexes and balancing load across multiple servers.
 
-#### MySQL
+I learnt a great deal from the book *High Performance MySQL*.
 
-I've worked on MySQL databases for the majority of my career - after all, you need somewhere to store data. I've dealt
-with tables with 100s of millions of rows, working feverishly to optimise queries using indexes and balance load across
-multiple MySQL servers.
+## Front-end development
 
-I couldn't have learnt so much without this brilliant book: [High Performance MySQL](http://shop.oreilly.com/product/0636920022343.do)
+I’ve been writing HTML and CSS long enough to remember supporting Internet Explorer 5. More recently, I’ve spent that kind of time tracking down flickering animations in WebKit and slow ones on Android.
 
-## 📱 Front-end
+I’ve written plenty of vanilla JavaScript and I’m familiar with [React](https://react.dev/) and [Vue](https://vuejs.org/). On a [genetics ordering platform](/portfolio.html#project-wunderdog_genetics_ordering), I worked on both the React interface and the Go services behind it.
 
-Throughout my career I've often been responsible for developing the front-end of many of my projects as well as the
-back-end. I like to think that my front-end skillset is equally as sharp as my back-end skillset. I've been writing
-HTML & CSS for so long I remember having to support Internet Explorer 5. Fortunately those days are over and now I spend
-that kind of time debugging why webkit keeps flickering animations, or an android browser is performing animations
-slowly.
+## Systems architecture
 
-I've plenty of experience writing vanilla Javascript, but am familiar with many JS frameworks including:
-[Vue](https://vuejs.org/), [React](https://react.dev/) & others.
+When I’m designing a system, I think about how it will scale, what could go wrong and how easy it will be for someone else to change it later.
 
+For an [online pet store](/portfolio.html#project-asteroid_pet_store_modernisation), I led the engineering team and designed the move from a PHP monolith to AWS. We moved one part of the system at a time, starting with checkout and payments.
 
-## 🛠️ Systems architecture & design
+## Leadership & collaboration
 
-One of the most important skills I have learned to focus on is planning and system design. It is important to plan and
-design a system that will meet all the goals of the project. This can often include making sure the application is
-designed in such a way that it's easily maintained and modified, that it scales and that it takes into account potential
-problems that may occur further down the line. Having had many years of experience I have learnt to identify very early
-on in the life cycle of a project what potential pitfalls might occur and address the risks before they happen.
+After more than 20 years of building software, I’ve learnt that writing the code is often the easy part. The harder part is working out what to build and helping a team move forward when there’s no obviously correct answer.
 
-## 🤝 Technical leadership & collaboration
+### Turning ambiguity into a plan
 
-After more than 20 years of building software, I’ve learnt that writing the code is often not the hardest part. The harder
-part is working out what should be built, explaining the trade-offs and helping a team move forward when there is no
-obviously correct answer.
+Before jumping into a solution, I ask questions and try to uncover the real problem behind a request. Sometimes that means challenging the original idea. Sometimes it means choosing a boring solution because it’ll be easier to understand, maintain and operate.
 
-#### Turning ambiguity into a plan
+It’s very easy to build the wrong thing well. I’d rather have the difficult conversation at the beginning than discover six months later that we solved the wrong problem.
 
-Before jumping into a solution, I ask questions and try to uncover the real problem behind a request. Sometimes that
-means challenging the original idea. Sometimes it means choosing a boring solution because it will be easier to
-understand, maintain and operate.
+### Communicating technical trade-offs
 
-It is very easy to build the wrong thing well. I would rather have the difficult conversation at the beginning than
-discover six months later that we solved the wrong problem.
+Every decision has a cost, whether that’s development time, complexity, performance or maintenance later on. I explain those trade-offs to technical and non-technical colleagues in terms they can use to make a decision.
 
-#### Communicating technical trade-offs
+### Helping other developers succeed
 
-There is rarely one perfect technical answer. Every decision comes with a cost, whether that is development time,
-complexity, performance or maintenance later on. I can explain those trade-offs to both technical and non-technical
-colleagues without hiding behind jargon.
+I enjoy mentoring, pairing and reviewing code. A good code review should explain why a change would help. Sharing the reasoning means the next person can make that decision for themselves.
 
-The goal is to make a good decision, not an impressive-looking one.
+### Calm, dependable delivery
 
-#### Helping other developers succeed
+Projects change. Estimates turn out to be wrong. Production systems break. None of these situations improve when people panic or start looking for someone to blame.
 
-I enjoy mentoring, pairing and reviewing code. A good code review should explain why something could be improved, not
-just point out that it is wrong. Sharing the reasoning matters. It helps people make their own decisions next time and
-means that knowledge does not remain stuck with one person.
+I try to stay calm, be honest about what we know and focus on what needs to happen next. Fix the immediate problem, work out why it happened and leave the system in a better state than it was before.
 
-#### Calm, dependable delivery
+## Additional experience
 
-Projects change. Estimates turn out to be wrong. Production systems break. None of these situations improve when people
-panic or start looking for someone to blame.
+### Mobile application development
 
-I try to stay calm, be honest about what we know and focus on what needs to happen next. Fix the immediate problem, work
-out why it happened and leave the system in a better state than it was before.
+I’ve built a few small mobile apps with React Native. I also used it to help build a [prototype in-car display for Volkswagen](/portfolio.html#project-kallan_automotive_prototype).
 
-## 📦 Misc
+### Other programming languages {#misc-programming-languages}
 
-#### Mobile application development
-
-I have used react native to build a few small mobile applications.
-
-#### Misc programming languages
-
-Whilst not my no.1 programming languages, I have experimented and used the other following programming languages:
-
-- Java
-- Golang
-- Bash
-- C#.NET
-- Lisp
-- C++
+I’ve also used or experimented with Java, Go, Bash, C# on .NET, Lisp and C++.

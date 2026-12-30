@@ -135,8 +135,9 @@
     {{- end }}
   {{- else }}
     {{- $inner := resources.Get "css/inner.css" }}
-    {{- if eq .Layout "portfolio" }}
-      {{- $inner = slice $inner (resources.Get "css/portfolio.css") | resources.Concat "css/work.css" }}
+    {{- if in (slice "portfolio" "skills") .Layout }}
+      {{- $pageCSS := resources.Get (printf "css/%s.css" .Layout) }}
+      {{- $inner = slice $inner $pageCSS | resources.Concat (printf "css/%s-page.css" .Layout) }}
     {{- end }}
     {{- with $inner | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">

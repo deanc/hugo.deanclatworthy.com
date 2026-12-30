@@ -1,7 +1,4 @@
 {{ define "main" }}
-{{ if and .File (eq .File.BaseFileName "skills") }}
-  {{ partial "skills-page.html" . }}
-{{ else }}
 {{ $isAbout := and .File (eq .File.BaseFileName "about") }}
 <article class="prose-page page-width{{ if eq .Section "post" }} article-page{{ else if $isAbout }} about-page{{ end }}">
   {{ if and (eq .Section "post") .Draft hugo.IsDevelopment }}
@@ -57,5 +54,4 @@
     {{ end }}
   {{ end }}
 </article>
-{{ end }}
 {{ end }}

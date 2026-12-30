@@ -1,0 +1,66 @@
+{{ define "main" }}
+{{- $parts := split .RawContent "\n## " }}
+{{- $sections := slice }}
+{{- range $index, $section := after 1 $parts }}
+  {{- $lines := split $section "\n" }}
+  {{- $sections = $sections | append (dict "number" (add $index 1) "title" (index $lines 0) "body" (delimit (after 1 $lines) "\n")) }}
+{{- end }}
+<article class="skills-page page-width">
+  <header class="skills-heading">
+    <div>
+      <h1>{{ .Title }}</h1>
+      {{ .RenderString (dict "display" "block") (index $parts 0) }}
+      <a href="{{ "portfolio.html" | relURL }}">View selected work {{ partial "link-arrow.html" . }}</a>
+    </div>
+    {{ partial "skills-landscape.html" . }}
+  </header>
+
+  <div class="skills-layout">
+    <nav class="skills-index" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <button type="button" aria-controls="skills-links" aria-expanded="false" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 5h1m4 0h11M2 10h1m4 0h11M2 15h1m4 0h11"/>
+        </svg>
+        <span class="visually-hidden">Jump to section</span>
+        <span data-current-skill>On this page</span>
+      </button>
+      <ul id="skills-links" role="list">
+        {{ range $sections }}
+        <li>
+          <a href="#capability-{{ .number }}">
+            {{ partial "skill-icon.html" .number }}
+            <span>{{ .title }}</span>
+          </a>
+        </li>
+        {{ end }}
+      </ul>
+    </nav>
+
+    <div class="skills-content">
+      {{ range $sections }}
+      <section id="capability-{{ .number }}" aria-labelledby="capability-title-{{ .number }}" tabindex="-1">
+        <h2 id="capability-title-{{ .number }}">{{ .title }}</h2>
+        {{ $.RenderString (dict "display" "block") .body }}
+        {{ if eq .number 1 }}
+        <ul class="certifications" role="list" aria-label="AWS certifications">
+          {{ range $.Params.certifications }}
+          <li>
+            <a href="{{ .url }}">
+              {{ partial "skill-icon.html" "credential" }}
+              <span>{{ .name }}</span>
+              {{ partial "link-arrow.html" . }}
+            </a>
+          </li>
+          {{ end }}
+        </ul>
+        {{ end }}
+      </section>
+      {{ end }}
+    </div>
+  </div>
+</article>
+{{ with resources.Get "js/skills.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
+{{ end }}
