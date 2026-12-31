@@ -49,7 +49,6 @@
   text-underline-offset: .2em;
 }
 
-.writing-scene { display: block; width: 100%; color: var(--link); }
 
 .writing-tools {
   display: flex;
@@ -148,7 +147,7 @@
 @media (max-width: 720px) {
   .writing-heading { display: block; padding-block: 28px 20px; }
   .writing-heading p { margin-block: 12px 4px; }
-  .writing-scene { display: none; }
+  .writing-heading .watercolour { display: none; }
   .writing-tools { flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
   .writing-year-filter select { min-width: 0; padding-inline: 10px 32px; }
   .writing-year-filter svg { right: 10px; }

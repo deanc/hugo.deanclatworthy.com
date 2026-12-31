@@ -44,7 +44,6 @@
 }
 
 .skills-heading a:hover, .certifications a:hover span { text-decoration: underline; }
-.skills-landscape { width: 100%; color: var(--link); }
 
 .skills-layout {
   display: grid;
@@ -188,7 +187,7 @@
 
 @media (max-width: 680px) {
   .skills-heading { display: block; padding-block: 28px; }
-  .skills-landscape { display: none; }
+  .skills-heading .watercolour { display: none; }
   .skills-heading h1 { font-size: clamp(33px, 9.5vw, 46px); }
   .skills-heading p { margin-block: 14px 6px; font-size: 18px; }
   .skills-page { font-size: 16px; }

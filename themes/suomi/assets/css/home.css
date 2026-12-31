@@ -72,6 +72,19 @@ a { color: inherit; }
   margin-inline: auto;
 }
 
+.watercolour,
+.watercolour img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Let the paper blend into the page in dark mode. */
+:root[data-theme="dark"] .watercolour {
+  filter: invert(1) hue-rotate(180deg) brightness(1.35);
+  mix-blend-mode: screen;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

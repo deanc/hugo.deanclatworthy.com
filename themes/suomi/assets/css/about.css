@@ -31,7 +31,6 @@
 }
 
 .about-portrait { width: 144px; height: auto; border-radius: 50%; }
-.about-landscape { width: 100%; color: var(--link); }
 
 .about-story {
   max-width: 730px;
@@ -52,7 +51,7 @@
 
 @media (max-width: 980px) {
   .about-heading { grid-template-columns: auto 1fr; max-width: 730px; margin-inline: auto; }
-  .about-landscape { display: none; }
+  .about-heading .watercolour { display: none; }
 }
 
 @media (max-width: 600px) {

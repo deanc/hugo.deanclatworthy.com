@@ -35,7 +35,6 @@
   line-height: 1.55;
 }
 
-.software-scene { display: block; width: 100%; color: var(--link); }
 
 .software-card {
   position: relative;
@@ -127,7 +126,7 @@
 @media (max-width: 720px) {
   .software-heading { display: block; padding-block: 28px; }
   .software-heading p { margin-top: 12px; }
-  .software-scene { display: none; }
+  .software-heading .watercolour { display: none; }
   .software-card { grid-template-columns: 1fr; gap: 24px; padding-block: 30px; }
   .software-maker { align-items: flex-start; gap: 16px; padding-top: 30px; }
   .software-maker img { width: 60px; height: 60px; }

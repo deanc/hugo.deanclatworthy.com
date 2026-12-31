@@ -36,7 +36,6 @@
 
 .portfolio-heading .portfolio-role { margin-top: 16px; font-size: 17px; color: var(--muted); }
 .portfolio-role a, .project-agency a, .portfolio-profile { color: var(--link); font-weight: 600; }
-.portfolio-desk { display: block; width: 100%; color: var(--link); }
 
 .project-tools:not([hidden]), .project-tools [role="group"] {
   display: flex;
@@ -195,7 +194,7 @@ details[open] > summary .project-toggle::after { display: none; }
   .portfolio-heading { display: block; padding-block: 28px; }
   .portfolio-heading h1 { font-size: 46px; margin-bottom: 14px; }
   .portfolio-heading .portfolio-role { font-size: 16px; margin-top: 12px; }
-  .portfolio-desk { display: none; }
+  .portfolio-heading .watercolour { display: none; }
   .project-tools { padding-bottom: 6px; }
   .project-tools [role="group"] { display: grid; width: 100%; grid-template-columns: 1fr 1fr; }
   .project-tools [role="group"] button[aria-pressed="false"] { background: var(--soft); color: var(--ink); }
