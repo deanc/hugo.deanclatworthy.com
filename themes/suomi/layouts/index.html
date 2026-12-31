@@ -32,6 +32,12 @@
         </a>
       </div>
 
+      <div class="scene-loader" data-scene-loader aria-hidden="true" hidden>
+        <span class="scene-loader-sky"><span class="scene-loader-trees"></span></span>
+        <span>Loading scene</span>
+      </div>
+      <span class="visually-hidden" data-scene-status role="status"></span>
+
       <div class="scene-controls">
         <details class="scene-picker">
           <summary>
@@ -66,10 +72,6 @@
             <path d="M4 2l10 6-10 6z"/>
           </svg>
         </button>
-        <div class="scene-loader" data-scene-loader role="status" aria-live="polite" hidden>
-          <span class="scene-loader-spinner" aria-hidden="true"></span>
-          <span class="visually-hidden">Loading scene</span>
-        </div>
       </div>
     </section>
 

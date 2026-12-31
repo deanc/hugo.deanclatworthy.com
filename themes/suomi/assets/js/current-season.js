@@ -10,6 +10,7 @@ const phasePicker = document.querySelector("[data-day-phase-picker]");
 const sceneWrap = document.querySelector(".scene-wrap");
 const sceneExperience = document.querySelector("[data-season-experience]");
 const sceneLoader = document.querySelector("[data-scene-loader]");
+const sceneStatus = document.querySelector("[data-scene-status]");
 const animatedScenes = [...document.querySelectorAll("canvas[data-motion]")].map(canvas => ({
   canvas,
   panel: canvas.closest(".season-panel"),
@@ -62,6 +63,7 @@ async function showPhase(stack, phase, animate = true) {
       stack.dataset.transitionToken = String(Number(stack.dataset.transitionToken) + 1);
       delete stack.dataset.pendingPhase;
     }
+    updateSceneLoader();
     return true;
   }
 
@@ -75,12 +77,14 @@ async function showPhase(stack, phase, animate = true) {
   stack.dataset.transitionToken = token;
 
   stack.dataset.pendingPhase = phase;
+  updateSceneLoader();
   const image = setLayerSource(target, stack, phase);
   target.dataset.phase = phase;
 
   const loaded = await imageIsReady(image);
   if (stack.dataset.transitionToken !== token) return false;
   delete stack.dataset.pendingPhase;
+  updateSceneLoader();
   if (!loaded) {
     clearLayer(target);
     return false;
@@ -144,19 +148,25 @@ async function refreshTime(animate = true, phase = manualPhase || currentDayPhas
 
 function setSceneBusy(busy) {
   seasonBusy = busy;
-  sceneWrap.setAttribute("aria-busy", String(busy));
   seasonInputs.forEach(input => { input.disabled = busy && !input.checked; });
   phasePicker?.querySelectorAll("button").forEach(button => { button.disabled = busy; });
 }
 
-function queueLoader() {
-  clearTimeout(loaderTimer);
-  loaderTimer = setTimeout(() => { sceneLoader.hidden = false; }, 140);
-}
-
-function hideLoader() {
-  clearTimeout(loaderTimer);
-  sceneLoader.hidden = true;
+function updateSceneLoader() {
+  const loading = Boolean(activeStack().dataset.pendingPhase);
+  sceneWrap.setAttribute("aria-busy", String(loading));
+  if (!loading) {
+    clearTimeout(loaderTimer);
+    loaderTimer = undefined;
+    sceneLoader.hidden = true;
+    sceneStatus.textContent = "";
+  } else if (sceneLoader.hidden && !loaderTimer) {
+    loaderTimer = setTimeout(() => {
+      loaderTimer = undefined;
+      sceneLoader.hidden = false;
+      sceneStatus.textContent = sceneLoader.textContent.trim();
+    }, 150);
+  }
 }
 
 function transitionToPanel(currentPanel, targetPanel) {
@@ -182,17 +192,14 @@ async function selectSeason(input) {
 
   const phase = manualPhase || currentDayPhase();
   const targetStack = stackForSeason(season);
-  const needsLoad = targetStack.dataset.phase !== phase;
   const currentSeason = document.documentElement.dataset.season;
 
   setSceneBusy(true);
-  if (needsLoad) queueLoader();
-
   const loaded = await showPhase(targetStack, phase, false);
-  hideLoader();
 
   if (!loaded) {
     document.querySelector(`#season-${currentSeason}`).checked = true;
+    updateSceneLoader();
     setSceneBusy(false);
     return;
   }

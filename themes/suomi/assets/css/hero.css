@@ -88,6 +88,7 @@
 }
 
 .season-experience {
+  --scene-center: min(70%, 50% + 400px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -104,7 +105,7 @@
   z-index: -2;
   width: clamp(870px, 72vw, 1440px);
   aspect-ratio: 3 / 2;
-  left: min(70%, 50% + 400px);
+  left: var(--scene-center);
   top: 0;
   transform: translateX(-50%);
   /* Keep the treeline behind the type faint, reaching full contrast by the cabin. */
@@ -348,48 +349,117 @@
 }
 
 .scene-loader {
-  pointer-events: none;
   position: absolute;
-  right: 0;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--control-surface);
+  top: 50%;
+  left: var(--scene-center);
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 16px 6px 6px;
+  border: 1px solid #d4e9f04d;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #ccebf016, transparent 80%), var(--control-surface);
+  box-shadow: 0 7px 22px #0004, inset 0 1px #ffffff12;
+  color: #f2f7f7;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: scene-loader-appear .2s ease-out;
 }
 
 .scene-loader[hidden] { display: none; }
-.scene-loader-spinner {
-  width: 18px;
-  height: 18px;
-  border: 2px solid #ffffff50;
-  border-top-color: white;
+.scene-loader-sky {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border: 1px solid #a5e5d96b;
   border-radius: 50%;
-  animation: scene-loader-spin .75s linear infinite;
+  background: radial-gradient(ellipse at 60% 10%, #3b6d70, transparent 70%), #102c3b;
 }
 
-@keyframes scene-loader-spin { to { transform: rotate(360deg); } }
+/* The arc moves behind the pines like a band of northern lights. */
+.scene-loader-sky::before {
+  content: "";
+  position: absolute;
+  inset: 9px -10px auto;
+  height: 12px;
+  border-top: 2px solid #b5f0cf;
+  border-radius: 50%;
+  box-shadow: 0 -3px 7px #79efd78c;
+  rotate: -22deg;
+  animation: scene-loader-aurora 1.5s ease-in-out infinite alternate;
+}
+
+.scene-loader-sky::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 9px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe0aa;
+}
+
+.scene-loader-trees {
+  position: absolute;
+  inset: auto -5px -5px;
+  height: 14px;
+  border-radius: 50%;
+  background: #071b25;
+}
+
+.scene-loader-trees::before,
+.scene-loader-trees::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  width: 14px;
+  height: 19px;
+  background: inherit;
+  clip-path: polygon(50% 0, 83% 56%, 65% 56%, 100% 100%, 0 100%, 35% 56%, 17% 56%);
+}
+
+.scene-loader-trees::after { left: 25px; width: 10px; height: 14px; }
+
+@keyframes scene-loader-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scene-loader-aurora {
+  from { transform: translate(-4px, 2px); opacity: .6; }
+  to { transform: translate(4px, -2px); opacity: 1; }
+}
 
 .home-about { border-top: 0; padding-top: 56px; }
 
 @media (min-width: 761px) and (max-width: 950px) {
-  .scene-wrap { left: 78%; }
+  .season-experience { --scene-center: 78%; }
 }
 
 @media (max-width: 760px) {
-  .season-experience { padding: 128px 0 68vw; text-align: center; }
+  .season-experience {
+    --scene-center: 50%;
+    padding: 128px 0 68vw;
+    text-align: center;
+  }
   .scene-wrap {
     top: auto;
     bottom: 0;
     width: 110%;
-    left: 50%;
     mask-image: linear-gradient(transparent, #000 25%);
   }
   .season-experience::before { display: none; }
   .hero-location { justify-content: center; margin-bottom: 16px; font-size: 13px; }
   .hero-intro h1 { font-size: clamp(30px, 9.2vw, 54px); }
   .hero-intro p { margin: 20px auto 24px; font-size: 19px; max-width: 36ch; text-wrap: balance; }
+  .scene-loader { top: auto; bottom: 30vw; translate: -50% 50%; }
   .scene-controls { inset: auto 14px 14px auto; text-align: left; }
   .home-about { padding-top: 36px; }
 }
@@ -405,6 +475,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scene-art-layer, .season-experience.is-enhanced .season-panel { transition: none; }
-  .scene-loader-spinner { animation: none; }
+  .scene-loader, .scene-loader-sky::before { animation: none; }
   .hero-intro .primary-action { transition: none; }
 }
