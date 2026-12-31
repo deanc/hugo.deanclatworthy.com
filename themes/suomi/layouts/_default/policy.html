@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ $product := site.GetPage .Params.product }}
+{{ $updated := time.AsTime .Params.policy_updated }}
+<article class="article-page policy-page page-width">
+  <header class="article-heading">
+    <a class="article-back" href="{{ $product.RelPermalink }}">
+      {{ partial "link-arrow.html" . }}
+      {{ partial "software-image.html" (dict "src" $product.Params.icon "alt" "" "sizes" "32px") }}
+      {{ $product.Title }}
+    </a>
+    <h1>{{ .Title }}</h1>
+    <div class="article-meta">
+      <time datetime="{{ $updated.Format "2006-01-02" }}">Last updated {{ $updated.Format "2 January 2006" }}</time>
+    </div>
+  </header>
+
+  {{ partial "article-body.html" . }}
+
+  <nav class="article-end" aria-label="{{ $product.Title }} policies">
+    <a class="article-back" href="{{ $product.RelPermalink }}">{{ partial "link-arrow.html" . }} {{ $product.Title }}</a>
+    {{ if ne .RelPermalink $product.Params.privacy_url }}<a href="{{ $product.Params.privacy_url | relURL }}">Privacy policy</a>{{ end }}
+    {{ if ne .RelPermalink $product.Params.terms_url }}<a href="{{ $product.Params.terms_url | relURL }}">Terms of use</a>{{ end }}
+    {{ if ne .RelPermalink $product.Params.refund_url }}<a href="{{ $product.Params.refund_url | relURL }}">Refund policy</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

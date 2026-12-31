@@ -2,14 +2,13 @@
 title: Refund policy
 seo_title: SharePilot refund policy
 description: "SharePilot purchases are normally final. Learn about exceptional refunds, your consumer rights and how to contact support or Paddle."
-eyebrow: SharePilot
+product: /software/sharepilot
 date: 2026-10-22
-lastmod: 2026-10-26
+lastmod: 2026-12-31
+policy_updated: 2026-10-22
 url: /software/sharepilot/refunds/
-layout: single
+layout: policy
 ---
-
-Last updated: 22 October 2026.
 
 This policy applies to paid SharePilot licences purchased through Paddle.
 
@@ -36,5 +35,3 @@ For a problem with SharePilot or an exceptional refund request, [contact me](/co
 You can also request a refund or exercise withdrawal rights directly through [Paddle’s buyer support](https://paddle.net), using the support link in your receipt. You do not need my approval to contact Paddle or exercise statutory rights.
 
 An approved refund revokes the licence associated with that purchase.
-
-[SharePilot](/software/sharepilot/) · [Terms of use](/software/sharepilot/terms/) · [Privacy policy](/software/sharepilot/privacy/)

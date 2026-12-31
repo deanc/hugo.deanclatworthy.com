@@ -135,7 +135,7 @@
     {{- end }}
   {{- else }}
     {{- $inner := resources.Get "css/inner.css" }}
-    {{- $style := cond (eq .Section "post") "post" .Layout }}
+    {{- $style := cond (or (eq .Section "post") (eq .Layout "policy")) "post" .Layout }}
     {{- if in (slice "about" "contact" "portfolio" "post" "skills" "writing") $style }}
       {{- $pageCSS := resources.Get (printf "css/%s.css" $style) }}
       {{- $inner = slice $inner $pageCSS | resources.Concat (printf "css/%s-page.css" $style) }}

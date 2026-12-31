@@ -2,19 +2,18 @@
 title: Terms of use
 seo_title: SharePilot terms of use
 description: "The terms for trying, purchasing and using SharePilot, including licensing, refunds and support."
-eyebrow: SharePilot
+product: /software/sharepilot
 date: 2026-10-18
-lastmod: 2026-10-24
+lastmod: 2026-12-31
+policy_updated: 2026-10-24
 url: /software/sharepilot/terms/
-layout: single
+layout: policy
 noindex: true
 sitemap:
   disable: true
 build:
   list: never
 ---
-
-Last updated: 24 October 2026.
 
 These terms apply to SharePilot, developed by Dean Clatworthy in Helsinki, Finland. For questions or support, [contact me](/contact.html?subject=SharePilot%20support#my-form).
 
@@ -41,5 +40,3 @@ You’re responsible for your network access, configuration and backups. Compati
 To the extent permitted by law, SharePilot is provided “as is”, without a guarantee of uninterrupted or error-free operation, and I’m not liable for indirect losses arising from its use. This does not exclude liability or remedies that cannot legally be excluded.
 
 Finnish law applies, without limiting mandatory consumer protections available in your country. Nothing here restricts your right to bring a consumer claim in a competent court where you live.
-
-[SharePilot](/software/sharepilot/) · [Privacy policy](/software/sharepilot/privacy/) · [Refund policy](/software/sharepilot/refunds/)

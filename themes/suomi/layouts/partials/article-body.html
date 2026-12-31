@@ -1,0 +1,14 @@
+<div class="article-body">
+  {{ if ge (len .Fragments.Identifiers) 3 }}
+  <details class="article-contents">
+    <summary>{{ if eq .Layout "policy" }}On this page{{ else }}In this article{{ end }}</summary>
+    {{ .Fragments.ToHTML 2 4 false }}
+  </details>
+  {{ end }}
+  <div class="prose article-prose">
+    {{ .Content }}
+  </div>
+  {{ with resources.Get "js/post.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}
+</div>

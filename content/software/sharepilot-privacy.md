@@ -2,14 +2,13 @@
 title: Privacy policy
 seo_title: SharePilot privacy policy
 description: "How SharePilot handles local settings, licence checks, purchases and support requests."
-eyebrow: SharePilot
+product: /software/sharepilot
 date: 2026-10-18
-lastmod: 2026-10-26
+lastmod: 2026-12-31
+policy_updated: 2026-10-26
 url: /software/sharepilot/privacy/
-layout: single
+layout: policy
 ---
-
-Last updated: 26 October 2026.
 
 I’m Dean Clatworthy, SharePilot’s developer and data controller, based in Helsinki, Finland. For privacy questions or requests, [contact me](/contact.html?subject=SharePilot%20privacy#my-form).
 
@@ -42,5 +41,3 @@ See the privacy policies of [Paddle](https://www.paddle.com/legal/privacy), [Clo
 I keep purchase and licence records while needed to maintain your licence and meet legal obligations, and support messages while needed to resolve enquiries or disputes. You control settings and Keychain entries on your Mac.
 
 You can request access, correction, deletion, restriction or portability, and object to processing where applicable. You can complain to your local data protection authority, including Finland’s [Data Protection Ombudsman](https://tietosuoja.fi/en/home).
-
-[SharePilot](/software/sharepilot/) · [Terms of use](/software/sharepilot/terms/) · [Refund policy](/software/sharepilot/refunds/)

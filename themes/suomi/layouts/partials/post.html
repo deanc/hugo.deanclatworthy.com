@@ -1,6 +1,5 @@
 {{- $arrow := partial "link-arrow.html" . }}
 {{- $archive := "archive.html" | relURL }}
-{{- $hasContents := ge (len .Fragments.Identifiers) 3 }}
 {{- $cover := "" }}
 {{- if .Params.image }}
   {{- $cover = "article-illustrated" }}
@@ -38,17 +37,7 @@
     {{ if .Params.image }}{{ partial "article-hero.html" (dict "page" . "cover" $cover) }}{{ end }}
   </header>
 
-  <div class="article-body">
-    {{ if $hasContents }}
-    <details class="article-contents">
-      <summary>In this article</summary>
-      {{ .Fragments.ToHTML 2 4 false }}
-    </details>
-    {{ end }}
-    <div class="prose article-prose">
-      {{ .Content }}
-    </div>
-  </div>
+  {{ partial "article-body.html" . }}
 
   <div class="article-end">
     {{ with site.RegularPages.Related . | first 3 }}
@@ -73,6 +62,3 @@
     <a class="article-back" href="{{ $archive }}">{{ $arrow }} All writing</a>
   </div>
 </article>
-{{ with resources.Get "js/post.js" | minify | fingerprint }}
-<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
-{{ end }}
