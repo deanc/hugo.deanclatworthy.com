@@ -101,6 +101,7 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  column-gap: 32px;
   min-height: 92px;
   text-transform: uppercase;
 }
@@ -115,16 +116,12 @@ a { color: inherit; }
   font-weight: 650;
   letter-spacing: .01em;
   text-decoration: none;
-  white-space: nowrap;
 }
 
-.wordmark span { font-weight: 500; }
+/* Allow the role to move to a second line with wider fallback fonts. */
+.wordmark span { display: inline-block; white-space: nowrap; font-weight: 500; }
 
 .site-header nav { display: flex; gap: clamp(16px, 2.3vw, 30px); }
-@media (min-width: 721px) and (max-width: 1120px) {
-  .wordmark { line-height: 1.12; }
-  .wordmark span { display: block; margin-top: 3px; font-size: 14px; }
-}
 
 .site-header nav a {
   text-decoration: none;
@@ -153,6 +150,38 @@ a { color: inherit; }
 .theme-toggle:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+@media (max-width: 1120px) {
+  .wordmark { line-height: 1.12; }
+  .wordmark span { display: block; margin-top: 3px; font-size: 14px; }
+}
+
+@media (max-width: 950px) {
+  .wordmark span { display: none; }
+}
+
+@media (max-width: 760px) {
+  .site-header.page-width {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 2px;
+    padding-block: clamp(14px, 6vw - 19px, 27px) 10px;
+    /* Ease between the 16px and 27px page gutters around 720px. */
+    width: min(100% - 32px, max(688px, 100% - 54px));
+  }
+
+  .wordmark { justify-self: start; }
+  .header-actions { display: contents; }
+  .site-header nav {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 4px;
+    font-size: clamp(14px, 4.1vw, 17px);
+  }
+
+  .site-header nav a { display: grid; align-items: center; min-height: 40px; }
 }
 
 ::view-transition-old(root),
@@ -337,46 +366,12 @@ a { color: inherit; }
   .footer-end span { display: none; }
 }
 
-@media (min-width: 721px) and (max-width: 900px) {
-  .wordmark {
-    line-height: 1.12;
-  }
-
-  .wordmark span {
-    display: block;
-    margin-top: 3px;
-    font-size: 14px;
-  }
-}
-
 @media (max-width: 720px) {
   .page-width { width: min(100% - 32px, var(--page)); }
-
-  .site-header {
-    align-items: flex-start;
-    min-height: 0;
-    padding-block: 20px;
-  }
-
-  .wordmark span { display: none; }
-
-  .site-header nav {
-    gap: 15px;
-    font-size: 15px;
-  }
-
-  .header-actions { gap: 14px; }
 
   .page-heading { padding-top: 54px; }
   .archive-year { grid-template-columns: 1fr; gap: 14px; }
   .archive-year h2 { font-size: 30px; }
-}
-
-@media (max-width: 540px) {
-  .site-header { display: block; }
-  .header-actions { align-items: flex-start; margin-top: 16px; }
-  .site-header nav { flex: 1; flex-wrap: wrap; justify-content: flex-start; }
-  .theme-toggle { width: 34px; height: 34px; margin-top: -7px; }
 }
 
 @media (max-width: 460px) {

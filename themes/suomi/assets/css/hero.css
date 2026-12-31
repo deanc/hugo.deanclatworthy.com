@@ -375,21 +375,9 @@
 
 @media (min-width: 761px) and (max-width: 950px) {
   .scene-wrap { left: 78%; }
-  .wordmark span { display: none; }
-  .site-header nav { gap: 16px; }
 }
 
 @media (max-width: 760px) {
-  .site-header { display: block; padding-block: 20px; }
-  .wordmark span { display: none; }
-  .header-actions { margin-top: 12px; }
-  .site-header nav {
-    flex: 1;
-    justify-content: space-between;
-    font-size: clamp(14px, 4.1vw, 17px);
-    gap: 4px;
-  }
-  .theme-toggle { position: absolute; right: 0; top: 22px; }
   .season-experience { padding: 128px 0 68vw; text-align: center; }
   .scene-wrap {
     top: auto;
@@ -413,7 +401,6 @@
 @media (max-width: 360px) {
   .scene-picker summary { gap: 6px; padding-inline: 10px; font-size: 15px; }
   .scene-options :is(label, button) { font-size: 14px; }
-  .site-header nav { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
