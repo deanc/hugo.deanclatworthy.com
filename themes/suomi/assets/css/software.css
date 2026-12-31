@@ -37,7 +37,6 @@
 
 
 .software-card {
-  position: relative;
   display: grid;
   grid-template-columns: 1fr 52%;
   align-items: center;
@@ -79,10 +78,6 @@
 }
 
 .software-card .primary-action { margin-top: 24px; }
-
-/* One keyboard stop for the title, button and preview. Keep the copy selectable. */
-.software-card .primary-action::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.software-card p { position: relative; z-index: 2; }
 
 .software-preview {
   overflow: hidden;

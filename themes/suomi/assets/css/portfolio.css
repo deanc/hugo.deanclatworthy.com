@@ -80,7 +80,7 @@
 
 .project summary {
   grid-template-columns: var(--mark) 1fr auto;
-  grid-template-areas: "mark meta toggle" "mark title toggle" "mark summary toggle";
+  grid-template-areas: "mark meta toggle" "mark title toggle" ". summary .";
 }
 
 .portfolio-page summary::-webkit-details-marker { display: none; }
