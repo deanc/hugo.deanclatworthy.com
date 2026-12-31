@@ -101,7 +101,7 @@
                 {{ partial "home-icon.html" .id }}
                 <span>
                   <strong>{{ if gt (len $parts) 1 }}{{ delimit (after 1 $parts) ": " }}{{ else }}{{ .title }}{{ end }}</strong>
-                  <small>{{ if gt (len $parts) 1 }}{{ index $parts 0 }} · {{ end }}{{ with .agency }}{{ . }} · {{ end }}{{ .year }}</small>
+                  <small>{{ if gt (len $parts) 1 }}{{ index $parts 0 }} · {{ end }}{{ .year }}</small>
                 </span>
               </a>
             </li>
