@@ -1,7 +1,6 @@
-const HELSINKI = { latitude: 60.1699, longitude: 24.9384 };
+const { currentDayPhase, initialPhase, responsiveSrcset, sceneStem } = window.suomiScene;
 const SEASON_PREFERENCE_KEY = "suomi-season";
 const SEASON_PREFERENCE_TTL = 24 * 60 * 60 * 1000;
-const seasonNames = ["winter", "spring", "summer", "autumn"];
 const phaseNames = ["dawn", "day", "dusk", "night"];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const picker = document.querySelector(".scene-picker");
@@ -23,19 +22,6 @@ let sceneInView = false;
 let seasonBusy = false;
 let loaderTimer;
 
-function storedSeason() {
-  try {
-    const preference = JSON.parse(localStorage.getItem(SEASON_PREFERENCE_KEY));
-    if (seasonNames.includes(preference?.season) && preference.expiresAt > Date.now()) {
-      return preference.season;
-    }
-    localStorage.removeItem(SEASON_PREFERENCE_KEY);
-  } catch (_) {
-    try { localStorage.removeItem(SEASON_PREFERENCE_KEY); } catch (_) {}
-  }
-  return null;
-}
-
 function storeSeason(season) {
   try {
     localStorage.setItem(SEASON_PREFERENCE_KEY, JSON.stringify({
@@ -45,90 +31,10 @@ function storeSeason(season) {
   } catch (_) {}
 }
 
-const helsinkiClock = new Intl.DateTimeFormat("en", {
-  timeZone: "Europe/Helsinki",
-  year: "numeric",
-  month: "numeric",
-  day: "numeric",
-  hour: "numeric",
-  minute: "numeric",
-  hourCycle: "h23",
-});
-
-const clockParts = (date = new Date()) => Object.fromEntries(
-  helsinkiClock.formatToParts(date)
-    .filter(({ type }) => type !== "literal")
-    .map(({ type, value }) => [type, Number(value)])
-);
-
-const normaliseDegrees = value => (value + 360) % 360;
-const normaliseMinutes = value => (value + 1440) % 1440;
-const radians = degrees => degrees * Math.PI / 180;
-const degrees = value => value * 180 / Math.PI;
-
-function solarEventUtc(parts, sunrise) {
-  const date = Date.UTC(parts.year, parts.month - 1, parts.day);
-  const start = Date.UTC(parts.year, 0, 0);
-  const dayOfYear = Math.floor((date - start) / 86400000);
-  const longitudeHour = HELSINKI.longitude / 15;
-  const approximateTime = dayOfYear + ((sunrise ? 6 : 18) - longitudeHour) / 24;
-  const meanAnomaly = .9856 * approximateTime - 3.289;
-  const trueLongitude = normaliseDegrees(
-    meanAnomaly
-    + 1.916 * Math.sin(radians(meanAnomaly))
-    + .02 * Math.sin(radians(2 * meanAnomaly))
-    + 282.634
-  );
-
-  let rightAscension = normaliseDegrees(degrees(Math.atan(.91764 * Math.tan(radians(trueLongitude)))));
-  rightAscension += Math.floor(trueLongitude / 90) * 90 - Math.floor(rightAscension / 90) * 90;
-  rightAscension /= 15;
-
-  const sinDeclination = .39782 * Math.sin(radians(trueLongitude));
-  const cosDeclination = Math.cos(Math.asin(sinDeclination));
-  const cosHourAngle = (
-    Math.cos(radians(90.833))
-    - sinDeclination * Math.sin(radians(HELSINKI.latitude))
-  ) / (cosDeclination * Math.cos(radians(HELSINKI.latitude)));
-
-  if (cosHourAngle > 1 || cosHourAngle < -1) return null;
-
-  const hourAngle = (sunrise
-    ? 360 - degrees(Math.acos(cosHourAngle))
-    : degrees(Math.acos(cosHourAngle))) / 15;
-  const localMeanTime = hourAngle + rightAscension - .06571 * approximateTime - 6.622;
-  return normaliseMinutes((localMeanTime - longitudeHour) * 60);
-}
-
-function currentSeason(parts) {
-  const date = parts.month * 100 + parts.day;
-  if (date >= 301 && date < 601) return "spring";
-  if (date >= 601 && date < 901) return "summer";
-  if (date >= 901 && date < 1201) return "autumn";
-  return "winter";
-}
-
-function currentDayPhase(now = new Date()) {
-  const parts = clockParts(now);
-  const sunrise = solarEventUtc(parts, true);
-  const sunset = solarEventUtc(parts, false);
-  if (sunrise === null || sunset === null) return "day";
-
-  const minute = now.getUTCHours() * 60 + now.getUTCMinutes();
-  if (minute >= sunrise - 75 && minute < sunrise + 45) return "dawn";
-  if (minute >= sunrise + 45 && minute < sunset - 60) return "day";
-  if (minute >= sunset - 60 && minute < sunset + 75) return "dusk";
-  return "night";
-}
-
-function responsiveSrcset(stem, format) {
-  return `${stem}-720.${format} 720w, ${stem}-1100.${format} 1100w, ${stem}.${format} 1536w`;
-}
-
 function setLayerSource(layer, stack, phase) {
   const source = layer.querySelector("source");
   const image = layer.querySelector("img");
-  const stem = stack.dataset[`${phase}Stem`];
+  const stem = sceneStem(stack.dataset.season, phase);
   source.srcset = responsiveSrcset(stem, "avif");
   image.srcset = responsiveSrcset(stem, "webp");
   image.src = `${stem}.webp`;
@@ -223,8 +129,7 @@ function updateSceneLabel(season, phase) {
   sceneLabel.textContent = [season, phase].map(value => value[0].toUpperCase() + value.slice(1)).join(" · ");
 }
 
-async function refreshTime(animate = true) {
-  const phase = manualPhase || currentDayPhase();
+async function refreshTime(animate = true, phase = manualPhase || currentDayPhase()) {
   const stack = activeStack();
   if (!stack.dataset.phase) updateSceneLabel(stack.dataset.season, phase);
   const loaded = await showPhase(stack, phase, animate && sceneInView && !document.hidden);
@@ -355,17 +260,14 @@ picker.addEventListener("keydown", event => {
   if (event.key === "Escape" && picker.open) closePicker();
 });
 
-const nowParts = clockParts();
-const automaticSeason = currentSeason(nowParts);
-const initialSeason = storedSeason() || automaticSeason;
+const initialSeason = document.documentElement.dataset.season;
 const initialSeasonInput = document.querySelector(`#season-${initialSeason}`);
-document.documentElement.dataset.season = initialSeason;
 initialSeasonInput.checked = true;
 sceneExperience?.classList.add("is-enhanced");
 document.querySelectorAll(".season-panel").forEach(panel => {
   panel.classList.toggle("is-active", panel.classList.contains(`season-panel-${initialSeason}`));
 });
-refreshTime(false);
+refreshTime(false, initialPhase);
 
 if (sceneWrap && "IntersectionObserver" in window) {
   const sceneObserver = new IntersectionObserver(([entry]) => {

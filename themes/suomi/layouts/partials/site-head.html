@@ -35,6 +35,13 @@
       }
     })();
   </script>
+  {{- if .IsHome }}
+    {{- $params := dict "imageBase" ("img/" | relURL) "imageSizes" (partial "scene-sizes.html" .) }}
+    {{- $options := dict "format" "iife" "minify" true "params" $params }}
+    {{- with resources.Get "js/scene-start.js" | js.Build $options }}
+  <script>{{ .Content | safeJS }}</script>
+    {{- end }}
+  {{- end }}
   {{- $pageTitle := .Title | plainify | strings.TrimSpace -}}
   {{- with .Params.seo_title }}{{ $pageTitle = . | plainify | strings.TrimSpace }}{{ end -}}
   {{- $title := .Site.Params.TitleSuffix -}}
@@ -126,14 +133,17 @@
   <link rel="mask-icon" href="{{ "img/favicons/safari-pinned-tab.svg" | relURL }}" color="#071d35">
   <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "index.xml" | relURL }}">
   {{ partial "schema.html" . }}
-  {{- with resources.Get "css/home.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
-  {{- end }}
+  {{- $baseCSS := resources.Get "css/home.css" }}
   {{- if .IsHome }}
-    {{- with slice (resources.Get "css/hero.css") (resources.Get "css/home-content.css") | resources.Concat "css/homepage.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{- /* The homepage styles are small when compressed. Include them in the
+           document so the first paint can happen without a stylesheet request. */}}
+    {{- with slice $baseCSS (resources.Get "css/hero.css") (resources.Get "css/home-content.css") | resources.Concat "css/homepage.css" | minify }}
+  <style>{{ .Content | safeCSS }}</style>
     {{- end }}
   {{- else }}
+    {{- with $baseCSS | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{- end }}
     {{- $inner := resources.Get "css/inner.css" }}
     {{- $style := cond (or (eq .Section "post") (eq .Layout "policy")) "post" .Layout }}
     {{- if in (slice "about" "contact" "portfolio" "post" "skills" "writing") $style }}

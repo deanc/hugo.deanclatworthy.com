@@ -23,6 +23,13 @@ Hugo prefers the lossless master when it creates responsive AVIF and WebP
 variants. The file under `static/` remains the stable JPEG fallback and the
 source used by social previews.
 
+The seasonal homepage paintings in `img/finland-*-scene*-wide.png` are the
+original lossless renders. The Suomi theme serves 840-pixel AVIF and WebP
+variants from `themes/suomi/static/img/` alongside its existing wider images.
+Resize from the PNG master before encoding. The 840-pixel AVIF variants use
+quality 43 with a target of 42 KB for paintings that exceed that size. The
+WebP variants use quality 78.
+
 Do not resize or apply lossy compression to files in this directory. When an
 image changes, update its master first and then rebuild the site. Regenerate the
 public fallback from the master when necessary.
